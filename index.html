@@ -199,6 +199,9 @@ header.top {
 .seg { display: flex; background: var(--arena); border-radius: 12px; padding: 4px; gap: 4px; }
 .seg button { flex: 1; padding: 8px 4px; border-radius: 9px; font-weight: 700; font-size: 13px; color: var(--muted); }
 .seg button.on { background: var(--card); color: var(--monte); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+#seg-transporte button.on { background: var(--monte); color: #fff; }
+#seg-transporte button.on::before, .opcion[aria-pressed="true"] b::after { content: '✓ '; }
+.opcion[aria-pressed="true"] b::after { content: ' ✓'; color: var(--monte); }
 .aviso { font-size: 12.5px; color: var(--muted); background: var(--cielo-claro); padding: 10px 12px; border-radius: 12px; line-height: 1.4; }
 .vacio-opiniones { text-align: center; padding: 22px 16px; }
 .vacio-opiniones .estrellas-off { font-size: 30px; color: var(--arena-2); letter-spacing: 4px; }
@@ -351,7 +354,7 @@ label.lbl { display: block; font-weight: 700; font-size: 14px; margin: 18px 0 8p
     <select class="input" id="p-origen"></select>
     <button class="btn-link small" id="btn-gps">📍 Usar mi ubicación actual</button>
     <p class="tiny muted" id="p-ubicacion-estado"></p>
-    <label class="lbl">¿Cómo viajás casi siempre?</label>
+    <label class="lbl">¿Cómo viajás? <span class="muted">(podés elegir varios)</span></label>
     <div class="chips" id="p-transporte"></div>
     <label class="lbl">¿Qué te gusta de una fiesta? <span class="muted">(elegí las que quieras)</span></label>
     <div class="chips" id="p-gustos"></div>
@@ -746,7 +749,9 @@ function abrirValijita() {
 let perfilTmp = {};
 function abrirPerfil() {
   const p = datos.perfil;
-  perfilTmp = p ? JSON.parse(JSON.stringify(p)) : { nombre: '', origen: null, transporte: 'auto', gustos: [] };
+  perfilTmp = p ? JSON.parse(JSON.stringify(p)) : { nombre: '', origen: null, transportes: ['auto'], gustos: [] };
+  perfilTmp.transportes = listaTransportes(perfilTmp.transportes ?? perfilTmp.transporte);
+  delete perfilTmp.transporte;
   $('p-nombre').value = perfilTmp.nombre || '';
   const sel = $('p-origen');
   sel.innerHTML = '<option value="">Elegí tu ciudad</option>' + CIUDADES.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + '<option value="__gps">📍 Mi ubicación actual</option>';
@@ -758,7 +763,12 @@ function abrirPerfil() {
     perfilTmp.origen = c ? { nombre: c[0], lat: c[1], lng: c[2] } : null;
     validarPerfil();
   };
-  chipsUnico('p-transporte', TRANSPORTES.map(t => [t.id, `${t.emo} ${t.label}`]), perfilTmp.transporte, v => perfilTmp.transporte = v);
+  // Transporte: se pueden elegir varios (o los tres)
+  $('p-transporte').innerHTML = TRANSPORTES.map(t => `<button class="chip ${perfilTmp.transportes.includes(t.id) ? 'on' : ''}" data-id="${t.id}">${t.emo} ${t.label}</button>`).join('');
+  $('p-transporte').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    perfilTmp.transportes = alternar(perfilTmp.transportes, b.dataset.id);
+    b.classList.toggle('on'); validarPerfil();
+  });
   $('p-gustos').innerHTML = GUSTOS.map(g => `<button class="chip ${perfilTmp.gustos.includes(g.id) ? 'on' : ''}" data-id="${g.id}">${g.label}</button>`).join('');
   $('p-gustos').querySelectorAll('.chip').forEach(b => b.onclick = () => {
     const id = b.dataset.id;
@@ -782,7 +792,7 @@ function chipsUnico(cont, ops, actual, cb) {
   });
 }
 function validarPerfil() {
-  $('p-guardar').disabled = !(perfilTmp.origen && perfilTmp.gustos.length > 0 && (datos.perfil || perfilTmp.ultimoDias !== undefined));
+  $('p-guardar').disabled = !(perfilTmp.origen && perfilTmp.gustos.length > 0 && perfilTmp.transportes.length > 0 && (datos.perfil || perfilTmp.ultimoDias !== undefined));
 }
 function usarUbicacion() {
   const estado = $('p-ubicacion-estado');
@@ -860,10 +870,33 @@ function checkinGPS(id) {
 /* =========================================================
    COSTOS (sin IA)
    ========================================================= */
-function opcionesCalc() {
-  const base = { personas: 2, noches: 2, transporte: datos.perfil?.transporte || 'auto', monto: 0, modoPlata: 'persona' };
-  return { ...base, ...(datos.calc || {}) };
+// Transportes: siempre una lista (los perfiles viejos guardaban uno solo en "transporte")
+function listaTransportes(x) {
+  const l = (Array.isArray(x) ? x : [x || 'auto']).filter(t => TRANSPORTES.some(y => y.id === t));
+  return l.length ? [...new Set(l)] : ['auto'];
 }
+const perfilTransportes = () => listaTransportes(datos.perfil?.transportes ?? datos.perfil?.transporte);
+// Agrega o saca un elemento de la lista, pero nunca la deja vacía
+const alternar = (lista, id) => lista.includes(id) ? (lista.length > 1 ? lista.filter(x => x !== id) : lista) : [...lista, id];
+
+function opcionesCalc() {
+  const base = { personas: 2, noches: 2, transportes: perfilTransportes(), monto: 0, modoPlata: 'persona', ver: null };
+  const guardado = { ...(datos.calc || {}) };
+  if (guardado.transporte && !guardado.transportes) guardado.transportes = [guardado.transporte];
+  delete guardado.transporte;
+  const o = { ...base, ...guardado };
+  o.transportes = listaTransportes(o.transportes);
+  return o;
+}
+// Calcula el viaje con cada transporte elegido, del más barato al más caro
+function compararViajes(f, o) {
+  const vistos = new Set();
+  return listaTransportes(o.transportes)
+    .map(t => calcularViaje(f, { ...o, transporte: t }))
+    .filter(v => !vistos.has(v.transporteId) && vistos.add(v.transporteId)) // el avión corto se calcula como micro: no repetir
+    .sort((a, b) => a.costos.camping - b.costos.camping);
+}
+const mejorViaje = (f, o) => compararViajes(f, o)[0];
 function calcularViaje(f, o) {
   const origen = datos.perfil.origen;
   const linea = haversine(origen, f);
@@ -1271,7 +1304,7 @@ function pintarPanel() {
   } else if (tabActual === 'costos') {
     pintarCostos(p, f);
   } else if (tabActual === 'dormir') {
-    const v = calcularViaje(f, opcionesCalc());
+    const v = mejorViaje(f, opcionesCalc());
     p.innerHTML = `
       <div class="card"><h3>Cuánto sale la noche (por persona)</h3>
         <div class="precios-noche">
@@ -1310,19 +1343,34 @@ function pintarPanel() {
 }
 
 function resumenCorto(f) {
-  const v = calcularViaje(f, opcionesCalc());
-  const t = TRANSPORTES.find(x => x.id === v.transporteId);
-  return `<li><span class="ico">${t.emo}</span><span>${Math.round(v.kmRuta).toLocaleString('es-AR')} km desde ${esc(datos.perfil.origen.nombre)} · ~${Math.max(1, Math.round(v.horas))} h</span></li>
+  const vs = compararViajes(f, opcionesCalc()), v = vs[0];
+  const h = x => x < 1 ? 'menos de 1 h' : `~${Math.round(x)} h`;
+  const viaje = vs.map(x => `${TRANSPORTES.find(t => t.id === x.transporteId).emo} ${h(x.horas)}`).join(' · ');
+  return `<li><span class="ico">📍</span><span>${Math.round(v.kmRuta).toLocaleString('es-AR')} km desde ${esc(datos.perfil.origen.nombre)}: ${viaje}</span></li>
     <li><span class="ico">🛏️</span><span>Noche desde ${plata(v.noche.camping)} por persona (camping)</span></li>
-    <li><span class="ico">💸</span><span>Total estimado ${plata(v.costos.camping)} a ${plata(v.costos.hotel)} por persona (${v.noches} noches)</span></li>`;
+    <li><span class="ico">💸</span><span>Total estimado desde ${plata(v.costos.camping)} por persona (${v.noches} noches${vs.length > 1 ? `, en ${TRANSPORTES.find(t => t.id === v.transporteId).label.toLowerCase()}` : ''})</span></li>`;
 }
 
 function pintarCostos(p, f) {
   if (!datos.perfil) { p.innerHTML = `<div class="card"><p>Armá tu perfil para calcular desde dónde salís.</p></div>`; return; }
   const o = opcionesCalc();
-  const v = calcularViaje(f, o);
+  const vs = compararViajes(f, o);
+  const v = vs.find(x => x.transporteId === o.ver) || vs[0];
   const t = TRANSPORTES.find(x => x.id === v.transporteId);
   const nombresAloj = { hotel: 'hotel', hostel: 'hostel o cabaña', camping: 'camping' };
+  const h = x => x < 1 ? 'menos de 1 h' : `~${Math.round(x)} h`;
+  // Si eligió más de un transporte, se comparan (tocando una fila se ve su detalle)
+  const comparacion = vs.length > 1 ? `
+    <div class="card"><h3>Comparando transportes</h3>
+      <div class="opciones">${vs.map((x, i) => {
+        const tx = TRANSPORTES.find(y => y.id === x.transporteId);
+        return `<button class="opcion ${x === v ? 'on' : ''}" data-ver="${x.transporteId}" style="box-shadow:none;background:var(--arena)">
+          <span class="emo">${tx.emo}</span>
+          <span style="flex:1"><b>${tx.label}${i === 0 ? ' · la más barata' : ''}</b><span class="sub">${h(x.horas)} de viaje · ${plata(x.detalle.transporte)} ida y vuelta</span></span>
+          <span style="text-align:right;display:grid;flex-shrink:0"><span class="sub">desde</span><b>${plata(x.costos.camping)}</b>${x.semaforo ? `<span class="sub">${{ verde: '🟢 alcanza', amarillo: '🟡 justo', rojo: '🔴 no alcanza' }[x.semaforo]}</span>` : ''}</span></button>`;
+      }).join('')}</div>
+      <p class="tiny muted" style="margin-top:8px">Total por persona con todo incluido, durmiendo en camping para comparar igual. Tocá uno para ver el detalle.</p>
+    </div>` : '';
   p.innerHTML = `
     <div class="card"><h3>Tu viaje</h3>
       <p class="small muted" style="margin-bottom:10px">Salís desde <b>${esc(datos.perfil.origen.nombre)}</b> · <a href="#" id="cambiar-origen" style="color:var(--monte)">cambiar</a></p>
@@ -1330,13 +1378,14 @@ function pintarCostos(p, f) {
         <div class="ajuste"><label>Somos</label><div class="stepper"><button data-d="personas:-1">−</button><span class="num">${o.personas}</span><button data-d="personas:1">+</button></div></div>
         <div class="ajuste"><label>Noches</label><div class="stepper"><button data-d="noches:-1">−</button><span class="num">${o.noches}</span><button data-d="noches:1">+</button></div></div>
       </div>
-      <div class="ajuste" style="margin-top:10px"><label>Vamos en</label><div class="seg" id="seg-transporte">${TRANSPORTES.map(x => `<button class="${o.transporte === x.id ? 'on' : ''}" data-v="${x.id}">${x.emo} ${x.label}</button>`).join('')}</div></div>
+      <div class="ajuste" style="margin-top:10px"><label>Podemos ir en <span style="font-weight:500">(elegí uno o varios)</span></label><div class="seg" id="seg-transporte">${TRANSPORTES.map(x => `<button class="${o.transportes.includes(x.id) ? 'on' : ''}" data-v="${x.id}" aria-pressed="${o.transportes.includes(x.id)}">${x.emo} ${x.label}</button>`).join('')}</div></div>
       <div class="ajuste" style="margin-top:10px"><label>Mi presupuesto total (opcional)</label>
         <input class="input" id="inp-monto" inputmode="numeric" placeholder="$ 0" value="${o.monto ? '$ ' + o.monto.toLocaleString('es-AR') : ''}">
         ${o.personas > 1 ? `<div class="seg" id="seg-modo" style="margin-top:8px"><button class="${o.modoPlata === 'persona' ? 'on' : ''}" data-v="persona">Por persona</button><button class="${o.modoPlata === 'grupo' ? 'on' : ''}" data-v="grupo">De todo el grupo</button></div>` : ''}
       </div>
     </div>
-    <div class="card"><h3>Cuánto te sale (por persona)</h3>
+    ${comparacion}
+    <div class="card"><h3>Cuánto te sale ${vs.length > 1 ? `en ${t.label.toLowerCase()} ` : ''}(por persona)</h3>
       <table class="costos">
         <tr><td>${t.emo} Transporte ida y vuelta${v.transporteId === 'auto' && v.n > 1 ? ` (nafta ÷ ${v.n})` : ''}</td><td>${plata(v.detalle.transporte)}</td></tr>
         <tr><td>🛏️ ${v.noches} ${v.noches === 1 ? 'noche' : 'noches'} en ${nombresAloj[v.alojamiento]} (${plata(v.noche[v.alojamiento])} c/u)</td><td>${plata(v.detalle.alojamiento)}</td></tr>
@@ -1353,7 +1402,8 @@ function pintarCostos(p, f) {
     const lim = k === 'personas' ? [1, 15] : [1, 10];
     guardar({ [k]: Math.max(lim[0], Math.min(lim[1], o[k] + Number(d))) });
   });
-  p.querySelectorAll('#seg-transporte button').forEach(b => b.onclick = () => guardar({ transporte: b.dataset.v }));
+  p.querySelectorAll('#seg-transporte button').forEach(b => b.onclick = () => guardar({ transportes: alternar(o.transportes, b.dataset.v) }));
+  p.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => guardar({ ver: b.dataset.ver }));
   p.querySelectorAll('#seg-modo button').forEach(b => b.onclick = () => guardar({ modoPlata: b.dataset.v }));
   const inp = $('inp-monto');
   inp.onchange = () => guardar({ monto: Number(inp.value.replace(/\D/g, '')) || 0 });
@@ -1477,9 +1527,14 @@ const PASOS = [
       document.querySelectorAll('#q-cuerpo .chip[data-m]').forEach(b => b.onclick = () => set(Number(b.dataset.m)));
       document.querySelectorAll('#q-modo button').forEach(b => b.onclick = () => { quiz.modoPlata = b.dataset.m; document.querySelectorAll('#q-modo button').forEach(x => x.classList.toggle('on', x === b)); });
     }, ok: () => quiz.monto >= 10000 },
-  { titulo: '¿Cómo viajan esta vez?', sub: 'Lo saqué de tu perfil, pero podés cambiarlo.', burbuja: 'Última pregunta, lo prometo.',
-    render: () => opcionesHTML(TRANSPORTES.map(t => ({ v: t.id, emo: t.emo, label: t.label })), quiz.transporte),
-    bind: () => bindOpciones(v => { quiz.transporte = v; decir(v === 'auto' ? '¡Road trip! Mate y playlist.' : v === 'micro' ? 'Micro: a dormir en el viaje y llegar fresco.' : 'Avión: vamos lejos entonces.'); }), ok: () => !!quiz.transporte },
+  { titulo: '¿Cómo pueden viajar?', sub: 'Elegí uno o varios: comparo y te muestro lo más conveniente. Lo saqué de tu perfil.', burbuja: 'Última pregunta, lo prometo.',
+    render: () => `<div class="opciones">${TRANSPORTES.map(t => `<button class="opcion ${quiz.transportes.includes(t.id) ? 'on' : ''}" data-v="${t.id}" aria-pressed="${quiz.transportes.includes(t.id)}"><span class="emo">${t.emo}</span><span><b>${t.label}</b></span></button>`).join('')}</div>`,
+    bind: () => document.querySelectorAll('#q-cuerpo .opcion').forEach(b => b.onclick = () => {
+      quiz.transportes = alternar(quiz.transportes, b.dataset.v);
+      document.querySelectorAll('#q-cuerpo .opcion').forEach(x => { const on = quiz.transportes.includes(x.dataset.v); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      decir(quiz.transportes.length === 3 ? '¡Todo vale! Busco la forma más conveniente.' : quiz.transportes.length > 1 ? 'Dale, comparo y te digo cuál conviene.' : { auto: '¡Road trip! Mate y playlist.', micro: 'Micro: a dormir en el viaje y llegar fresco.', avion: 'Avión: vamos lejos entonces.' }[quiz.transportes[0]]);
+      actualizarSiguiente();
+    }), ok: () => quiz.transportes.length > 0 },
 ];
 function opcionesHTML(ops, actual) {
   return `<div class="opciones">${ops.map(o => `<button class="opcion ${actual === o.v ? 'on' : ''}" data-v="${o.v}"><span class="emo">${o.emo}</span><span><b>${o.label}</b>${o.sub ? `<span class="sub">${o.sub}</span>` : ''}</span></button>`).join('')}</div>`;
@@ -1494,7 +1549,8 @@ const decir = txt => { $('q-burbuja').textContent = txt; pintarValijita('q-valij
 const actualizarSiguiente = () => { $('q-siguiente').disabled = !PASOS[pasoActual].ok(); };
 function empezarQuiz(conservar) {
   if (!datos.perfil) return abrirPerfil();
-  if (!conservar || !quiz.animo) quiz = { animo: null, compania: null, personas: 1, cuando: null, duracion: null, monto: 0, modoPlata: 'persona', transporte: datos.perfil.transporte };
+  if (!conservar || !quiz.animo) quiz = { animo: null, compania: null, personas: 1, cuando: null, duracion: null, monto: 0, modoPlata: 'persona', transportes: perfilTransportes() };
+  if (!quiz.transportes) quiz.transportes = listaTransportes(quiz.transporte);
   pasoActual = 0; pintarPaso(); abrirPantalla('p-quiz');
 }
 function pintarPaso() {
@@ -1563,8 +1619,8 @@ async function buscarRecomendaciones() {
   let i = 0; $('cargando-frase').textContent = frases[0];
   const rot = setInterval(() => { i = (i + 1) % frases.length; $('cargando-frase').textContent = frases[i]; }, 1600);
   const meses = new Set(opcionesCuando().find(o => o.id === quiz.cuando).meses);
-  const opts = { personas: quiz.personas, noches: quiz.duracion === 'corta' ? 2 : 4, transporte: quiz.transporte, monto: quiz.monto, modoPlata: quiz.modoPlata };
-  const evaluadas = FIESTAS.filter(f => enMeses(f, meses)).map(f => { const v = calcularViaje(f, opts); return { f, v, s: puntaje(f, v) }; }).sort((a, b) => b.s - a.s);
+  const opts = { personas: quiz.personas, noches: quiz.duracion === 'corta' ? 2 : 4, transportes: quiz.transportes, monto: quiz.monto, modoPlata: quiz.modoPlata };
+  const evaluadas = FIESTAS.filter(f => enMeses(f, meses)).map(f => { const v = mejorViaje(f, opts); return { f, v, s: puntaje(f, v) }; }).sort((a, b) => b.s - a.s);
   const cands = evaluadas.slice(0, 10);
   let top = [], conIA = false;
   if (cands.length) {

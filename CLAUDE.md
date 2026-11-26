@@ -55,6 +55,7 @@ PWA con **el mapa de las fiestas populares de Argentina**: elegís meses, se ilu
   - comida por día y entradas;
   - factor por región (Patagonia más cara, NOA y NEA más baratos);
   - la distancia por ruta es la línea recta × 1,25.
+- **Transporte, varias opciones (27/11/2026):** en el perfil, en "Cuánto sale" y en el cuestionario se pueden elegir uno, varios o los tres (`transportes`, siempre una lista; los perfiles viejos con `transporte` se convierten solos). Si hay más de uno, la ficha compara el total por persona de cada uno; se toma el más barato como referencia para el semáforo y las recomendaciones.
 - **Semáforo:** verde si alcanza para hostel u hotel, amarillo si alcanza solo en camping, rojo si no alcanza (y se muestra cuánto falta).
 - **Valijita:** los días sin viajar definen su estado (emocionada si viajaste en los últimos 3 días, feliz hasta 30, normal hasta 90, aburrida hasta 180, triste después).
   - Ir a una fiesta da 30 días extra de alegría y suma un sello al pasaporte; un viaje común solo reinicia el contador.
@@ -70,6 +71,7 @@ PWA con **el mapa de las fiestas populares de Argentina**: elegís meses, se ilu
 
 - [x] Deploy en Vercel (proyecto `rajemos`) y cargar `ANTHROPIC_API_KEY` (25/11/2026)
 - [x] Rediseño con mapa (26/11/2026, rama `rediseno-mapa`)
+- [ ] Más adelante: sumar transporte público (colectivos interurbanos, trenes como el Tren Patagónico o Trenes Argentinos) como cuarta opción de transporte
 - [ ] Fase 2: login (Google) y opiniones: puntaje, comentarios y fotos de usuarios (Supabase propuesto)
 - [ ] Probar con 5-10 amigos
 - [ ] Revisar y ajustar `PRECIOS` con valores reales del mes
