@@ -103,6 +103,14 @@ header.top {
 }
 .chip-volver { background: var(--card); box-shadow: var(--sombra); border-radius: 999px; padding: 8px 14px; font-weight: 700; color: var(--monte); font-size: 14px; }
 
+/* Botón flotante "No sé a dónde ir" (a la derecha, sobre el mar) */
+.fab {
+  position: absolute; right: 14px; bottom: calc(250px + env(safe-area-inset-bottom)); z-index: 6;
+  background: var(--ocre); color: #fff; font-weight: 700; padding: 12px 16px; border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(201, 143, 46, .45); font-size: 14px; display: flex; gap: 6px; align-items: center;
+}
+.zoom ~ .fab, .app:has(.zoom) .fab { display: none; }
+
 /* ---------- Hoja inferior (lista) ---------- */
 .hoja {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--card);
