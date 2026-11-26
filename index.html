@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rajemos · Fiestas populares de Argentina</title>
+<meta name="description" content="Rajemos te recomienda fiestas populares de Argentina según tu ánimo, tu bolsillo y con quién vas.">
+<meta name="theme-color" content="#2F5D46">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rajemos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --arena: #F4EBDD;
+  --arena-2: #EADCC6;
+  --card: #FFFCF6;
+  --monte: #2F5D46;
+  --monte-2: #4F7F5F;
+  --monte-claro: #DCE8DC;
+  --ocre: #C98F2E;
+  --terracota: #B4532A;
+  --cielo: #7FB7CC;
+  --cielo-claro: #DDEEF3;
+  --texto: #23301F;
+  --muted: #6E6B5C;
+  --verde: #3E8E5A;
+  --amarillo: #D9A21B;
+  --rojo: #C2462E;
+  --radius: 20px;
+  --sombra: 0 6px 20px rgba(47, 61, 37, .10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--arena); }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+input, select { font: inherit; color: inherit; }
+.app { max-width: 430px; margin: 0 auto; padding: 18px 18px calc(28px + env(safe-area-inset-bottom)); min-height: 100dvh; }
+.screen { display: none; animation: aparecer .35s ease; }
+.screen.on { display: block; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+h1, h2, h3, .display { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em; }
+h2 { font-size: 26px; font-weight: 800; line-height: 1.1; margin-bottom: 6px; }
+h3 { font-size: 18px; font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.tiny { font-size: 11.5px; }
+
+/* Botones */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 16px 18px; border-radius: 16px;
+  font-weight: 700; font-size: 16px; transition: transform .12s ease, opacity .2s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--monte); color: #fff; box-shadow: 0 6px 16px rgba(47, 93, 70, .3); }
+.btn-ocre { background: var(--ocre); color: #fff; }
+.btn-ghost { background: transparent; border: 2px solid var(--arena-2); color: var(--monte); }
+.btn-link { color: var(--monte); font-weight: 700; padding: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.stack { display: grid; gap: 10px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.spacer { height: 16px; }
+
+/* Splash */
+.splash { text-align: center; padding-top: 6vh; }
+.wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(46px, 15vw, 62px); color: var(--monte); letter-spacing: -0.03em; line-height: 1; }
+.wordmark span { color: var(--terracota); }
+.tagline { font-size: 17px; margin: 10px 0 4px; }
+.splash .valijita-wrap { margin: 26px auto 18px; }
+
+/* Valijita */
+.valijita-wrap { width: 150px; height: 160px; margin: 0 auto; position: relative; }
+.valijita-wrap.mini { width: 74px; height: 80px; margin: 0; flex-shrink: 0; }
+.valijita-wrap svg { width: 100%; height: 100%; overflow: visible; }
+.v-feliz svg, .v-emocionada svg { animation: rebote 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.v-normal svg { animation: respira 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.v-aburrida svg { animation: balanceo 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.v-triste svg { animation: caida 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.v-pensando svg { animation: balanceo 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes rebote { 0%,100% { transform: translateY(0) scaleY(1); } 40% { transform: translateY(-10px) scaleY(1.02); } 60% { transform: translateY(0) scaleY(.96); } }
+@keyframes respira { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
+@keyframes balanceo { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes caida { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px) scaleY(.98); } }
+.ojo { animation: parpadeo 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.burbuja {
+  position: relative; background: var(--card); border-radius: 18px; padding: 12px 14px;
+  font-size: 14.5px; line-height: 1.4; box-shadow: var(--sombra);
+}
+.burbuja::before {
+  content: ''; position: absolute; left: -7px; top: 18px; width: 14px; height: 14px;
+  background: var(--card); transform: rotate(45deg); border-radius: 3px;
+}
+.burbuja.arriba::before { left: 50%; top: -6px; margin-left: -7px; }
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--sombra); }
+.home-valijita { text-align: center; padding: 18px 16px 20px; }
+.contador { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800; color: var(--monte); line-height: 1; margin-top: 10px; }
+.contador small { font-size: 15px; font-weight: 500; color: var(--muted); display: block; margin-top: 4px; font-family: 'DM Sans', sans-serif; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.topbar .wordmark { font-size: 28px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--card); display: grid; place-items: center; box-shadow: var(--sombra); font-size: 18px; }
+.sellos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sello {
+  width: 62px; height: 62px; border-radius: 50%; border: 2.5px dashed var(--terracota); color: var(--terracota);
+  display: grid; place-items: center; text-align: center; font-size: 9.5px; font-weight: 700; line-height: 1.1; padding: 6px;
+  transform: rotate(-8deg); background: #FFF6EC;
+}
+.sello:nth-child(2n) { transform: rotate(6deg); border-color: var(--monte); color: var(--monte); background: #EEF5EE; }
+.sello:nth-child(3n) { transform: rotate(-3deg); border-color: var(--ocre); color: #8a6012; background: #FCF3E0; }
+
+/* Formularios */
+label.lbl { display: block; font-weight: 700; font-size: 14px; margin: 18px 0 8px; }
+.input {
+  width: 100%; padding: 14px 14px; border-radius: 14px; border: 2px solid var(--arena-2);
+  background: var(--card); font-size: 16px; outline: none;
+}
+.input:focus { border-color: var(--monte-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 10px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--arena-2);
+  font-size: 14.5px; font-weight: 500; transition: all .15s;
+}
+.chip.on { background: var(--monte); border-color: var(--monte); color: #fff; }
+.opciones { display: grid; gap: 10px; }
+.opcion {
+  display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+  padding: 14px 16px; border-radius: 16px; background: var(--card); border: 2px solid transparent;
+  box-shadow: var(--sombra); transition: all .15s;
+}
+.opcion .emo { font-size: 26px; width: 34px; text-align: center; flex-shrink: 0; }
+.opcion b { display: block; font-size: 15.5px; }
+.opcion span.sub { font-size: 12.5px; color: var(--muted); }
+.opcion.on { border-color: var(--monte); background: var(--monte-claro); }
+.stepper { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.stepper button { width: 44px; height: 44px; border-radius: 12px; background: var(--card); box-shadow: var(--sombra); font-size: 22px; font-weight: 700; color: var(--monte); }
+.stepper .num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; min-width: 40px; text-align: center; }
+.toggle { display: flex; background: var(--arena-2); border-radius: 14px; padding: 4px; margin-top: 10px; }
+.toggle button { flex: 1; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.toggle button.on { background: var(--card); color: var(--monte); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+
+/* Cuestionario */
+.progreso { height: 6px; background: var(--arena-2); border-radius: 99px; overflow: hidden; margin: 6px 0 16px; }
+.progreso div { height: 100%; background: var(--monte-2); border-radius: 99px; transition: width .35s ease; }
+.quiz-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
+.quiz-head .burbuja { flex: 1; margin-top: 8px; }
+.quiz-nav { display: flex; gap: 10px; margin-top: 22px; }
+.quiz-nav .btn-ghost { width: auto; padding: 16px 20px; }
+.paso-num { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Resultados */
+.resumen { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.resumen span { font-size: 12px; background: var(--card); padding: 6px 10px; border-radius: 99px; color: var(--muted); }
+.fiesta-card { padding: 0; overflow: hidden; text-align: left; width: 100%; display: block; margin-bottom: 14px; }
+.fiesta-card .franja { height: 8px; }
+.fiesta-card .cuerpo { padding: 14px 16px 16px; }
+.fiesta-card h3 { margin: 2px 0 4px; line-height: 1.2; }
+.lugar { font-size: 13px; color: var(--muted); }
+.porque { font-size: 14.5px; line-height: 1.45; margin: 10px 0 12px; }
+.datos { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); }
+.semaforo { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 6px 10px; border-radius: 99px; margin-top: 12px; }
+.semaforo::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.sem-verde { color: var(--verde); background: #E3F1E7; }
+.sem-amarillo { color: #9C7206; background: #FBF0D2; }
+.sem-rojo { color: var(--rojo); background: #F8E1DA; }
+.badge-top { display: inline-block; font-size: 11px; font-weight: 700; color: var(--terracota); text-transform: uppercase; letter-spacing: .05em; }
+.seccion-titulo { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 22px 0 10px; }
+.filtros { display: flex; gap: 8px; margin-bottom: 14px; }
+.aviso { font-size: 12.5px; color: var(--muted); background: var(--cielo-claro); padding: 10px 12px; border-radius: 12px; line-height: 1.4; }
+
+/* Detalle */
+.detalle-hero { border-radius: var(--radius); padding: 20px 18px; color: #fff; margin-bottom: 14px; }
+.detalle-hero h2 { color: #fff; }
+.detalle-hero .lugar { color: rgba(255,255,255,.85); }
+.detalle-hero .fecha { margin-top: 10px; font-weight: 700; font-size: 14px; }
+.bloque { margin-bottom: 12px; }
+.bloque h3 { font-size: 15px; margin-bottom: 8px; }
+.bloque p { font-size: 14.5px; line-height: 1.5; }
+.costos { width: 100%; border-collapse: collapse; font-size: 14px; }
+.costos td { padding: 7px 0; border-bottom: 1px dashed var(--arena-2); }
+.costos td:last-child { text-align: right; font-weight: 700; }
+.costos tr.total td { border: none; font-size: 16px; padding-top: 10px; color: var(--monte); }
+.links { display: grid; gap: 8px; }
+.link-btn { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 14px; background: var(--arena); text-decoration: none; color: var(--texto); font-weight: 500; font-size: 14.5px; }
+.link-btn::after { content: '↗'; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12.5px; padding: 6px 10px; border-radius: 99px; background: var(--monte-claro); color: var(--monte); font-weight: 500; }
+.back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--monte); padding: 6px 0 14px; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(35, 48, 31, .45); display: none; align-items: flex-end; justify-content: center; z-index: 20; }
+.modal.on { display: flex; }
+.hoja { background: var(--arena); width: 100%; max-width: 430px; border-radius: 24px 24px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow-y: auto; animation: subir .3s ease; }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Carga */
+.cargando { text-align: center; padding-top: 14vh; }
+.cargando p { margin-top: 18px; font-size: 16px; }
+.puntos::after { content: ''; animation: puntos 1.4s steps(4) infinite; }
+@keyframes puntos { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--texto); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px; z-index: 30; max-width: 90%; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.toast.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SPLASH -->
+  <section class="screen" id="s-splash">
+    <div class="splash">
+      <div class="wordmark">RAJE<span>MOS</span></div>
+      <p class="tagline">Las fiestas de tu país te están esperando.</p>
+      <div class="valijita-wrap v-feliz" id="splash-valijita"></div>
+      <div class="burbuja arriba" style="margin-bottom:22px">¡Hola! Soy <b>Valijita</b>. Te ayudo a encontrar fiestas populares según tus ganas, tu bolsillo y con quién vas. Y te aviso cuando hace mucho que no salimos 👀</div>
+      <button class="btn btn-primary" onclick="abrirPerfil()">Armar mi perfil</button>
+      <p class="tiny muted" style="margin-top:14px">Tarda menos de un minuto. Todo queda guardado en tu celu.</p>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="screen" id="s-perfil">
+    <button class="back" id="perfil-back" onclick="irA('s-home')">← Volver</button>
+    <h2>Tu perfil viajero</h2>
+    <p class="muted small">Con esto calculo distancias y costos. Lo podés cambiar cuando quieras.</p>
+
+    <label class="lbl" for="p-nombre">¿Cómo te llamás? <span class="muted">(opcional)</span></label>
+    <input class="input" id="p-nombre" maxlength="30" placeholder="Tu nombre">
+
+    <label class="lbl" for="p-origen">¿Desde dónde salís normalmente?</label>
+    <select class="input" id="p-origen"></select>
+    <button class="btn-link small" onclick="usarUbicacion()">📍 Usar mi ubicación actual</button>
+    <p class="tiny muted" id="p-ubicacion-estado"></p>
+
+    <label class="lbl">¿Cómo viajás casi siempre?</label>
+    <div class="chips" id="p-transporte"></div>
+
+    <label class="lbl">¿Qué te gusta de una fiesta? <span class="muted">(elegí las que quieras)</span></label>
+    <div class="chips" id="p-gustos"></div>
+
+    <div id="p-ultimo-wrap">
+      <label class="lbl">¿Cuándo fue tu último viaje?</label>
+      <div class="chips" id="p-ultimo"></div>
+    </div>
+
+    <div class="spacer"></div>
+    <button class="btn btn-primary" id="p-guardar" onclick="guardarPerfil()">Guardar y seguir</button>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <div class="topbar">
+      <div class="wordmark">RAJE<span>MOS</span></div>
+      <button class="icon-btn" aria-label="Editar perfil" onclick="abrirPerfil()">⚙️</button>
+    </div>
+
+    <div class="card home-valijita">
+      <div class="valijita-wrap" id="home-valijita"></div>
+      <div class="contador" id="home-contador"></div>
+      <div class="burbuja arriba" id="home-frase" style="margin-top:14px"></div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="stack">
+      <button class="btn btn-primary" onclick="empezarQuiz()">🎒 Planear una escapada</button>
+      <button class="btn btn-ghost" onclick="abrirViaje()">✈️ ¡Volví de un viaje!</button>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="card">
+      <h3>Pasaporte de fiestas</h3>
+      <p class="small muted" id="pasaporte-resumen"></p>
+      <div class="sellos" id="pasaporte-sellos"></div>
+    </div>
+  </section>
+
+  <!-- CUESTIONARIO -->
+  <section class="screen" id="s-quiz">
+    <div class="row" style="justify-content:space-between">
+      <span class="paso-num" id="q-paso"></span>
+      <button class="small muted" onclick="irA('s-home')">Cancelar</button>
+    </div>
+    <div class="progreso"><div id="q-barra"></div></div>
+    <div class="quiz-head">
+      <div class="valijita-wrap mini" id="q-valijita"></div>
+      <div class="burbuja" id="q-burbuja"></div>
+    </div>
+    <h2 id="q-titulo"></h2>
+    <p class="muted small" id="q-sub" style="margin-bottom:14px"></p>
+    <div id="q-cuerpo"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="q-atras" onclick="pasoAnterior()">←</button>
+      <button class="btn btn-primary" id="q-siguiente" onclick="pasoSiguiente()">Siguiente</button>
+    </div>
+  </section>
+
+  <!-- CARGANDO -->
+  <section class="screen" id="s-cargando">
+    <div class="cargando">
+      <div class="valijita-wrap v-pensando" id="cargando-valijita"></div>
+      <p class="display"><b id="cargando-frase">Buscando fiestas</b><span class="puntos"></span></p>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="screen" id="s-resultados">
+    <button class="back" onclick="irA('s-home')">← Inicio</button>
+    <h2>¡Rajemos a alguna de estas!</h2>
+    <div class="resumen" id="r-resumen"></div>
+    <div class="filtros">
+      <button class="chip on" data-filtro="todas" onclick="filtrarResultados('todas')">Todas</button>
+      <button class="chip" data-filtro="alcanza" onclick="filtrarResultados('alcanza')">Me alcanza</button>
+    </div>
+    <div id="r-lista"></div>
+    <div class="spacer"></div>
+    <p class="aviso">💡 Los costos son estimados con precios de referencia (nafta, pasajes, alojamiento y comida). Las fechas son las habituales de cada fiesta: confirmalas antes de viajar.</p>
+    <div class="spacer"></div>
+    <div class="stack">
+      <button class="btn btn-ghost" onclick="empezarQuiz(true)">Cambiar respuestas</button>
+    </div>
+  </section>
+
+  <!-- DETALLE -->
+  <section class="screen" id="s-detalle">
+    <button class="back" onclick="volverDeDetalle()">← Volver</button>
+    <div id="d-contenido"></div>
+  </section>
+
+</div>
+
+<!-- MODAL: VOLVÍ DE UN VIAJE -->
+<div class="modal" id="m-viaje" onclick="if(event.target===this) cerrarModal()">
+  <div class="hoja">
+    <h2>¡Bienvenido de vuelta!</h2>
+    <p class="muted small" style="margin-bottom:14px">Contale a Valijita a dónde fuiste. Las fiestas valen más alegría (y un sello en tu pasaporte).</p>
+    <div class="toggle" id="v-tipo">
+      <button class="on" data-tipo="fiesta" onclick="tipoViaje('fiesta')">🎉 Fui a una fiesta</button>
+      <button data-tipo="comun" onclick="tipoViaje('comun')">🧳 Viaje común</button>
+    </div>
+    <div id="v-fiesta-wrap">
+      <label class="lbl" for="v-fiesta">¿A cuál?</label>
+      <select class="input" id="v-fiesta"></select>
+    </div>
+    <label class="lbl" for="v-fecha">¿Cuándo volviste?</label>
+    <input class="input" type="date" id="v-fecha">
+    <div class="spacer"></div>
+    <div class="stack">
+      <button class="btn btn-primary" onclick="registrarViaje()">Guardar viaje</button>
+      <button class="btn-link" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN
+   ========================================================= */
+
+// Precios de referencia en pesos (revisar una vez por mes: la inflación los desactualiza)
+const PRECIOS = {
+  actualizado: 'noviembre 2026',
+  naftaLitro: 2000,          // nafta súper
+  consumoAuto: 8,            // litros cada 100 km
+  personasPorAuto: 5,
+  microPorKm: 100,           // pasaje de micro, por persona y por km (un tramo)
+  avionPorKm: 120,           // pasaje de avión, por persona y por km (un tramo)
+  avionMinimo: 80000,        // un tramo de avión nunca baja de esto
+  campingNoche: 15000,       // por persona
+  hostelNoche: 32000,        // por persona (hostel o cabaña compartida)
+  hotelHabitacion: 95000,    // habitación doble por noche
+  comidaDia: 35000,          // por persona
+  factorRegion: { patagonia: 1.3, cuyo: 1.05, centro: 1, pampa: 1, litoral: 0.9, norte: 0.9 },
+};
+const FACTOR_RUTA = 1.25;    // la ruta real es ~25% más larga que la línea recta
+
+const CIUDADES = [
+  ['CABA', -34.603, -58.381], ['La Plata', -34.921, -57.954], ['Mar del Plata', -38.005, -57.542],
+  ['Bahía Blanca', -38.719, -62.272], ['Rosario', -32.944, -60.650], ['Santa Fe', -31.633, -60.700],
+  ['Córdoba', -31.420, -64.188], ['Río Cuarto', -33.123, -64.349], ['Mendoza', -32.889, -68.845],
+  ['San Juan', -31.537, -68.536], ['San Luis', -33.301, -66.338], ['Tucumán', -26.808, -65.217],
+  ['Salta', -24.789, -65.410], ['San Salvador de Jujuy', -24.185, -65.299], ['Santiago del Estero', -27.795, -64.261],
+  ['Catamarca', -28.469, -65.779], ['La Rioja', -29.413, -66.856], ['Corrientes', -27.469, -58.830],
+  ['Resistencia', -27.451, -58.987], ['Posadas', -27.367, -55.896], ['Formosa', -26.185, -58.173],
+  ['Paraná', -31.732, -60.529], ['Santa Rosa', -36.620, -64.290], ['Neuquén', -38.951, -68.059],
+  ['San Carlos de Bariloche', -41.133, -71.310], ['Viedma', -40.813, -62.996], ['Trelew', -43.253, -65.309],
+  ['Comodoro Rivadavia', -45.864, -67.497], ['Río Gallegos', -51.623, -69.216], ['Ushuaia', -54.801, -68.303],
+];
+
+const TRANSPORTES = [
+  { id: 'auto', emo: '🚗', label: 'Auto', vel: 85 },
+  { id: 'micro', emo: '🚌', label: 'Micro', vel: 70 },
+  { id: 'avion', emo: '✈️', label: 'Avión', vel: 500 },
+];
+
+const GUSTOS = [
+  { id: 'folklore', label: '🎸 Música y folklore' },
+  { id: 'gastronomia', label: '🥟 Comida típica' },
+  { id: 'bebidas', label: '🍷 Vino y cerveza' },
+  { id: 'gaucho', label: '🐎 Tradición gaucha' },
+  { id: 'carnaval', label: '🎭 Carnaval' },
+  { id: 'religiosa', label: '🙏 Fe y tradición' },
+  { id: 'artesanias', label: '🧶 Artesanías' },
+  { id: 'naturaleza', label: '🏔️ Naturaleza' },
+  { id: 'nocturna', label: '🌙 Noche y recitales' },
+];
+
+const ANIMOS = [
+  { id: 'reir', emo: '🤣', label: 'Reírnos hasta que duela la panza', sub: 'Plan de amigos, joda sana y anécdotas', reaccion: '¡Eso! Las mejores fiestas son las que te dejan doliendo la panza.' },
+  { id: 'desenchufar', emo: '🔌', label: 'Desenchufarme de todo', sub: 'Aire libre, calma, cero notificaciones', reaccion: 'Te entiendo. Un poco de pueblo y nada de mails.' },
+  { id: 'nuevo', emo: '🧭', label: 'Algo que nunca hicimos', sub: 'Una experiencia distinta, para sorprenderse', reaccion: 'Me encanta. Vamos a buscar algo que no hayas visto nunca.' },
+  { id: 'comer', emo: '🍷', label: 'Comer y brindar sin culpa', sub: 'Sabores típicos y buen vino', reaccion: 'Mmm... ya me imagino la empanada. Anotado.' },
+  { id: 'bailar', emo: '💃', label: 'Bailar hasta que salga el sol', sub: 'Música en vivo y noche larga', reaccion: '¡A sacar las zapatillas cómodas!' },
+  { id: 'raices', emo: '🪕', label: 'Volver a las raíces', sub: 'Tradición, folklore y cultura nuestra', reaccion: 'Qué lindo. Hay fiestas que te hacen sentir de acá.' },
+  { id: 'historia', emo: '📸', label: 'Una historia para contar toda la vida', sub: 'Algo épico, de esos viajes que se recuerdan', reaccion: 'Ah, vamos por algo grande entonces. 🔥' },
+];
+
+const COMPANIAS = [
+  { id: 'amigos', emo: '👯', label: 'Con amigos' },
+  { id: 'pareja', emo: '💑', label: 'En pareja' },
+  { id: 'familia', emo: '👨‍👩‍👧', label: 'En familia' },
+  { id: 'solo', emo: '🧍', label: 'Solo/a' },
+];
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const COLORES_FRANJA = ['#2F5D46', '#C98F2E', '#B4532A', '#7FB7CC', '#4F7F5F'];
+
+/* =========================================================
+   ESTADO (se guarda en el celular, localStorage)
+   ========================================================= */
+const KEY = 'rajemos.v1';
+let datos = cargarDatos();
+let FIESTAS = [];
+let quiz = {};
+let pasoActual = 0;
+let resultados = {};
+let filtroActual = 'todas';
+let pantallaPrevia = 's-resultados';
+
+function cargarDatos() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { perfil: null, ultimoViaje: null, sellos: [], ultimoQuiz: null }; }
+  catch { return { perfil: null, ultimoViaje: null, sellos: [], ultimoQuiz: null }; }
+}
+function guardarDatos() { localStorage.setItem(KEY, JSON.stringify(datos)); }
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function plata(n) {
+  const r = Math.round(n / 1000) * 1000;
+  return '$' + r.toLocaleString('es-AR');
+}
+function hoyISO() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function diasDesde(iso) { return Math.max(0, Math.floor((Date.now() - new Date(iso + 'T12:00:00').getTime()) / 86400000)); }
+function haversine(a, b) {
+  const R = 6371, rad = x => x * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2800);
+}
+function irA(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  $(id).classList.add('on');
+  window.scrollTo(0, 0);
+  if (id === 's-home') pintarHome();
+}
+
+/* =========================================================
+   VALIJITA (el muñequito)
+   ========================================================= */
+const VALIJITA_COLORES = {
+  emocionada: { cuerpo: '#D9733F', borde: '#9E4320', correa: '#F2A36F' },
+  feliz:      { cuerpo: '#E0A43A', borde: '#A56F14', correa: '#F5CF7E' },
+  normal:     { cuerpo: '#C9A15A', borde: '#8D6A2C', correa: '#E6C98E' },
+  aburrida:   { cuerpo: '#B5A27F', borde: '#7E6E52', correa: '#D6C8AC' },
+  triste:     { cuerpo: '#8E9AA6', borde: '#5B6672', correa: '#BAC3CC' },
+  pensando:   { cuerpo: '#E0A43A', borde: '#A56F14', correa: '#F5CF7E' },
+};
+
+function valijitaSVG(estado) {
+  const c = VALIJITA_COLORES[estado] || VALIJITA_COLORES.normal;
+  const ojos = {
+    emocionada: `<path d="M40 60 l4 -8 l4 8 l-8 -5 h8 z" fill="#2B2116"/><path d="M72 60 l4 -8 l4 8 l-8 -5 h8 z" fill="#2B2116"/>`,
+    feliz: `<path d="M38 60 q6 -8 12 0" stroke="#2B2116" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M70 60 q6 -8 12 0" stroke="#2B2116" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    normal: `<ellipse class="ojo" cx="44" cy="58" rx="5" ry="6.5" fill="#2B2116"/><ellipse class="ojo" cx="76" cy="58" rx="5" ry="6.5" fill="#2B2116"/><circle cx="45.5" cy="55.5" r="1.6" fill="#fff"/><circle cx="77.5" cy="55.5" r="1.6" fill="#fff"/>`,
+    aburrida: `<path d="M37 58 h14" stroke="#2B2116" stroke-width="4" stroke-linecap="round"/><path d="M69 58 h14" stroke="#2B2116" stroke-width="4" stroke-linecap="round"/><path d="M38 62 q6 4 12 0" stroke="#2B2116" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 62 q6 4 12 0" stroke="#2B2116" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    triste: `<path d="M36 50 l12 -4" stroke="#2B2116" stroke-width="3" stroke-linecap="round"/><path d="M84 50 l-12 -4" stroke="#2B2116" stroke-width="3" stroke-linecap="round"/><ellipse cx="44" cy="60" rx="4.5" ry="5.5" fill="#2B2116"/><ellipse cx="76" cy="60" rx="4.5" ry="5.5" fill="#2B2116"/><path d="M80 68 q3 6 0 9 q-3 -3 0 -9z" fill="#7FB7CC"/>`,
+    pensando: `<ellipse class="ojo" cx="46" cy="55" rx="5" ry="6.5" fill="#2B2116"/><ellipse class="ojo" cx="78" cy="55" rx="5" ry="6.5" fill="#2B2116"/><circle cx="48" cy="52" r="1.6" fill="#fff"/><circle cx="80" cy="52" r="1.6" fill="#fff"/>`,
+  }[estado] || '';
+  const boca = {
+    emocionada: `<path d="M48 74 q12 16 24 0 z" fill="#5A1E12"/><path d="M53 79 q7 5 14 0" fill="#E86A6A"/>`,
+    feliz: `<path d="M48 74 q12 12 24 0" stroke="#2B2116" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    normal: `<path d="M52 76 q8 6 16 0" stroke="#2B2116" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    aburrida: `<path d="M52 78 h16" stroke="#2B2116" stroke-width="3.5" stroke-linecap="round"/>`,
+    triste: `<path d="M50 82 q10 -9 20 0" stroke="#2B2116" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    pensando: `<ellipse cx="66" cy="78" rx="4" ry="3.5" fill="#2B2116"/>`,
+  }[estado] || '';
+  const cachetes = (estado === 'feliz' || estado === 'emocionada')
+    ? `<ellipse cx="34" cy="70" rx="6" ry="4" fill="#F08A6A" opacity=".55"/><ellipse cx="86" cy="70" rx="6" ry="4" fill="#F08A6A" opacity=".55"/>` : '';
+  const extra = estado === 'pensando'
+    ? `<circle cx="104" cy="22" r="4" fill="#7FB7CC"/><circle cx="112" cy="10" r="6" fill="#7FB7CC" opacity=".7"/>`
+    : estado === 'triste' ? `<path d="M14 20 q4 -6 8 0" stroke="#8E9AA6" stroke-width="2" fill="none" opacity=".6"/>` : '';
+  const sticker = (estado === 'triste' || estado === 'aburrida') ? '' :
+    `<g transform="translate(86 92) rotate(12)"><circle r="9" fill="#FFFCF6" stroke="${c.borde}" stroke-width="1.5"/><circle r="4" fill="#E9B530"/><g stroke="#E9B530" stroke-width="1.6" stroke-linecap="round"><path d="M0 -7 v-1.5"/><path d="M0 7 v1.5"/><path d="M-7 0 h-1.5"/><path d="M7 0 h1.5"/></g></g>`;
+  return `<svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Valijita, estado ${estado}">
+    <ellipse cx="60" cy="127" rx="38" ry="4" fill="#000" opacity=".08"/>
+    <rect x="44" y="6" width="32" height="22" rx="9" fill="none" stroke="${c.borde}" stroke-width="6"/>
+    <rect x="14" y="22" width="92" height="94" rx="20" fill="${c.cuerpo}" stroke="${c.borde}" stroke-width="3"/>
+    <rect x="28" y="22" width="9" height="94" fill="${c.correa}" opacity=".7"/>
+    <rect x="83" y="22" width="9" height="94" fill="${c.correa}" opacity=".7"/>
+    <rect x="14" y="98" width="92" height="6" fill="${c.borde}" opacity=".25"/>
+    ${cachetes}${ojos}${boca}${sticker}${extra}
+    <circle cx="34" cy="122" r="6" fill="#3B3A33"/><circle cx="86" cy="122" r="6" fill="#3B3A33"/>
+    <circle cx="34" cy="122" r="2" fill="#9A988A"/><circle cx="86" cy="122" r="2" fill="#9A988A"/>
+  </svg>`;
+}
+
+function pintarValijita(contId, estado) {
+  const el = $(contId);
+  el.className = el.className.replace(/\bv-\w+/g, '').trim() + ' v-' + estado;
+  el.innerHTML = valijitaSVG(estado);
+}
+
+// Los días "efectivos": un viaje a una fiesta da 30 días extra de alegría
+function diasEfectivos() {
+  if (!datos.ultimoViaje) return 365;
+  const d = diasDesde(datos.ultimoViaje.fecha);
+  return datos.ultimoViaje.tipo === 'fiesta' ? Math.max(0, d - 30) : d;
+}
+function estadoValijita() {
+  if (datos.ultimoViaje && diasDesde(datos.ultimoViaje.fecha) <= 3) return 'emocionada';
+  const d = diasEfectivos();
+  if (d <= 30) return 'feliz';
+  if (d <= 90) return 'normal';
+  if (d <= 180) return 'aburrida';
+  return 'triste';
+}
+function fraseValijita(estado) {
+  const nombre = datos.perfil?.nombre ? `, ${datos.perfil.nombre}` : '';
+  const dias = datos.ultimoViaje ? diasDesde(datos.ultimoViaje.fecha) : null;
+  return {
+    emocionada: `¡Qué viajecito${nombre}! Todavía tengo tierra en las rueditas. 🤩`,
+    feliz: `Estoy re contenta${nombre}. Hace poquito salimos y todavía me dura.`,
+    normal: `Ya me está picando el bichito de viajar${nombre}... ¿miramos qué fiestas se vienen?`,
+    aburrida: `Hace ${dias ?? 'un montón de'} días que estoy en el placard juntando polvo. ¿Rajamos${nombre}?`,
+    triste: dias === null
+      ? `No me acuerdo la última vez que salimos${nombre}... 😢 Dale, armemos algo.`
+      : `${dias} días sin salir${nombre}... Ya ni me acuerdo cómo era una ruta. 😢`,
+  }[estado];
+}
+
+/* =========================================================
+   PERFIL
+   ========================================================= */
+let perfilTmp = {};
+
+function prepararPerfil() {
+  const p = datos.perfil;
+  perfilTmp = p ? JSON.parse(JSON.stringify(p)) : { nombre: '', origen: null, transporte: 'auto', gustos: [] };
+  $('p-nombre').value = perfilTmp.nombre || '';
+  const sel = $('p-origen');
+  sel.innerHTML = '<option value="">Elegí tu ciudad</option>' +
+    CIUDADES.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join('') +
+    '<option value="__gps">📍 Mi ubicación actual</option>';
+  if (perfilTmp.origen) {
+    if (perfilTmp.origen.gps) { sel.value = '__gps'; $('p-ubicacion-estado').textContent = 'Usando tu ubicación guardada.'; }
+    else sel.value = perfilTmp.origen.nombre;
+  }
+  sel.onchange = () => {
+    if (sel.value === '__gps') return usarUbicacion();
+    const c = CIUDADES.find(x => x[0] === sel.value);
+    perfilTmp.origen = c ? { nombre: c[0], lat: c[1], lng: c[2] } : null;
+    $('p-ubicacion-estado').textContent = '';
+    validarPerfil();
+  };
+  $('p-transporte').innerHTML = TRANSPORTES.map(t =>
+    `<button class="chip ${perfilTmp.transporte === t.id ? 'on' : ''}" data-id="${t.id}">${t.emo} ${t.label}</button>`).join('');
+  $('p-transporte').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    perfilTmp.transporte = b.dataset.id;
+    $('p-transporte').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  });
+  $('p-gustos').innerHTML = GUSTOS.map(g =>
+    `<button class="chip ${perfilTmp.gustos.includes(g.id) ? 'on' : ''}" data-id="${g.id}">${g.label}</button>`).join('');
+  $('p-gustos').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const id = b.dataset.id;
+    perfilTmp.gustos = perfilTmp.gustos.includes(id) ? perfilTmp.gustos.filter(x => x !== id) : [...perfilTmp.gustos, id];
+    b.classList.toggle('on');
+    validarPerfil();
+  });
+  // Último viaje: solo la primera vez
+  const primeraVez = !datos.perfil;
+  $('p-ultimo-wrap').style.display = primeraVez ? '' : 'none';
+  $('perfil-back').style.display = primeraVez ? 'none' : '';
+  if (primeraVez) {
+    const ops = [['15', 'Hace menos de un mes'], ['60', '1 a 3 meses'], ['130', '3 a 6 meses'], ['250', 'Más de 6 meses'], ['', 'Ni me acuerdo']];
+    $('p-ultimo').innerHTML = ops.map(([v, l]) => `<button class="chip ${perfilTmp.ultimoDias === v ? 'on' : ''}" data-v="${v}">${l}</button>`).join('');
+    $('p-ultimo').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+      perfilTmp.ultimoDias = b.dataset.v;
+      $('p-ultimo').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+      validarPerfil();
+    });
+  }
+  validarPerfil();
+}
+
+function validarPerfil() {
+  const ok = perfilTmp.origen && perfilTmp.gustos.length > 0 && (datos.perfil || perfilTmp.ultimoDias !== undefined);
+  $('p-guardar').disabled = !ok;
+}
+
+function usarUbicacion() {
+  const estado = $('p-ubicacion-estado');
+  if (!navigator.geolocation) { estado.textContent = 'Tu navegador no permite ubicación. Elegí tu ciudad.'; return; }
+  estado.textContent = 'Buscando tu ubicación...';
+  navigator.geolocation.getCurrentPosition(pos => {
+    const yo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    const cercana = CIUDADES.map(c => ({ n: c[0], d: haversine(yo, { lat: c[1], lng: c[2] }) })).sort((a, b) => a.d - b.d)[0];
+    perfilTmp.origen = { nombre: `Cerca de ${cercana.n}`, lat: yo.lat, lng: yo.lng, gps: true };
+    $('p-origen').value = '__gps';
+    estado.textContent = `Listo: estás cerca de ${cercana.n}.`;
+    validarPerfil();
+  }, () => {
+    estado.textContent = 'No pude obtener tu ubicación. Elegí tu ciudad de la lista.';
+    $('p-origen').value = perfilTmp.origen && !perfilTmp.origen.gps ? perfilTmp.origen.nombre : '';
+  }, { timeout: 10000, maximumAge: 600000 });
+}
+
+function guardarPerfil() {
+  perfilTmp.nombre = $('p-nombre').value.trim();
+  const primeraVez = !datos.perfil;
+  if (primeraVez) {
+    if (perfilTmp.ultimoDias) {
+      const d = new Date(); d.setDate(d.getDate() - Number(perfilTmp.ultimoDias));
+      datos.ultimoViaje = { fecha: d.toISOString().slice(0, 10), tipo: 'comun' };
+    }
+    perfilTmp.creado = hoyISO();
+  }
+  delete perfilTmp.ultimoDias;
+  datos.perfil = perfilTmp;
+  guardarDatos();
+  irA('s-home');
+  if (primeraVez) toast('¡Perfil listo! Valijita ya te conoce 🧳');
+}
+
+function abrirPerfil() { prepararPerfil(); irA('s-perfil'); }
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function pintarHome() {
+  const estado = estadoValijita();
+  pintarValijita('home-valijita', estado);
+  const dias = datos.ultimoViaje ? diasDesde(datos.ultimoViaje.fecha) : null;
+  $('home-contador').innerHTML = dias === null
+    ? `¿?<small>días sin viajar</small>`
+    : `${dias}<small>${dias === 1 ? 'día' : 'días'} sin viajar</small>`;
+  $('home-frase').textContent = fraseValijita(estado);
+  // Pasaporte
+  const sellos = datos.sellos || [];
+  const provincias = new Set(sellos.map(s => FIESTAS.find(f => f.id === s.id)?.provincia).filter(Boolean));
+  $('pasaporte-resumen').textContent = sellos.length
+    ? `${sellos.length} ${sellos.length === 1 ? 'fiesta' : 'fiestas'} en ${provincias.size} ${provincias.size === 1 ? 'provincia' : 'provincias'}. ¡Vas por las 23!`
+    : 'Todavía no tenés sellos. Cada fiesta a la que vayas suma uno.';
+  $('pasaporte-sellos').innerHTML = sellos.slice(-12).reverse().map(s => {
+    const f = FIESTAS.find(x => x.id === s.id);
+    return f ? `<div class="sello" title="${esc(f.nombre)}">${esc(f.localidad.split(' (')[0])}<br>${s.fecha.slice(0, 4)}</div>` : '';
+  }).join('');
+}
+
+/* =========================================================
+   VIAJES Y CHECK-IN
+   ========================================================= */
+let tipoViajeActual = 'fiesta';
+function abrirViaje(fiestaId) {
+  $('v-fiesta').innerHTML = [...FIESTAS].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+    .map(f => `<option value="${f.id}">${esc(f.nombre)} · ${esc(f.localidad)}</option>`).join('');
+  if (fiestaId) $('v-fiesta').value = fiestaId;
+  $('v-fecha').value = hoyISO();
+  $('v-fecha').max = hoyISO();
+  tipoViaje('fiesta');
+  $('m-viaje').classList.add('on');
+}
+function tipoViaje(t) {
+  tipoViajeActual = t;
+  $('v-tipo').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tipo === t));
+  $('v-fiesta-wrap').style.display = t === 'fiesta' ? '' : 'none';
+}
+function cerrarModal() { $('m-viaje').classList.remove('on'); }
+
+function registrarViaje() {
+  const fecha = $('v-fecha').value || hoyISO();
+  if (tipoViajeActual === 'fiesta') {
+    const id = $('v-fiesta').value;
+    sumarSello(id, fecha);
+  } else {
+    actualizarUltimoViaje({ fecha, tipo: 'comun' });
+    toast('¡Viaje guardado! Valijita está más contenta 🧳');
+  }
+  guardarDatos();
+  cerrarModal();
+  irA('s-home');
+}
+
+function actualizarUltimoViaje(v) {
+  if (!datos.ultimoViaje || v.fecha >= datos.ultimoViaje.fecha) datos.ultimoViaje = v;
+}
+
+function sumarSello(id, fecha) {
+  datos.sellos = datos.sellos || [];
+  const anio = fecha.slice(0, 4);
+  if (!datos.sellos.some(s => s.id === id && s.fecha.slice(0, 4) === anio)) datos.sellos.push({ id, fecha });
+  actualizarUltimoViaje({ fecha, tipo: 'fiesta', fiestaId: id });
+  const f = FIESTAS.find(x => x.id === id);
+  toast(`¡Sello de ${f ? f.nombre : 'la fiesta'}! 🎉`);
+}
+
+function checkinGPS(id) {
+  const f = FIESTAS.find(x => x.id === id);
+  if (!navigator.geolocation) return toast('Tu navegador no permite ubicación.');
+  toast('Buscando dónde estás...');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const d = haversine({ lat: pos.coords.latitude, lng: pos.coords.longitude }, f);
+    if (d <= 25) {
+      sumarSello(id, hoyISO());
+      guardarDatos();
+      setTimeout(() => irA('s-home'), 900);
+    } else {
+      toast(`Parece que estás a ${Math.round(d)} km de ${f.localidad}. ¡Cuando llegues, probá de nuevo!`);
+    }
+  }, () => toast('No pude obtener tu ubicación. Podés marcarla a mano con "Ya fui".'), { timeout: 12000, maximumAge: 60000 });
+}
+
+/* =========================================================
+   CUESTIONARIO
+   ========================================================= */
+function opcionesCuando() {
+  const m = new Date().getMonth() + 1;
+  const sig = k => ((m - 1 + k) % 12) + 1;
+  return [
+    { id: 'ya', emo: '⚡', label: 'Ya, en las próximas semanas', meses: [m, sig(1)] },
+    { id: '3m', emo: '📅', label: 'En los próximos 3 meses', meses: [m, sig(1), sig(2), sig(3)] },
+    { id: 'verano', emo: '☀️', label: 'Este verano', meses: [12, 1, 2] },
+    { id: 'invierno', emo: '❄️', label: 'Vacaciones de invierno', meses: [7, 8] },
+    { id: 'mes', emo: '🗓️', label: 'Elijo un mes', meses: null },
+  ];
+}
+
+const PASOS = [
+  {
+    id: 'animo', titulo: '¿Qué te pide el cuerpo?', sub: 'Elegí la que más te represente hoy.',
+    burbuja: () => `Arranquemos por lo importante: ¿qué tenés ganas de sentir en este viaje?`,
+    render() {
+      return `<div class="opciones">${ANIMOS.map(a => `<button class="opcion ${quiz.animo === a.id ? 'on' : ''}" data-v="${a.id}"><span class="emo">${a.emo}</span><span><b>${a.label}</b><span class="sub">${a.sub}</span></span></button>`).join('')}</div>`;
+    },
+    bind() {
+      bindOpciones(v => { quiz.animo = v; decir(ANIMOS.find(a => a.id === v).reaccion); });
+    },
+    ok: () => !!quiz.animo,
+  },
+  {
+    id: 'compania', titulo: '¿Con quién vas?', sub: 'Cambia mucho la fiesta ideal (y cómo se reparten los gastos).',
+    burbuja: () => '¿Quién se suma a la aventura?',
+    render() {
+      const grupo = quiz.compania === 'amigos' || quiz.compania === 'familia';
+      return `<div class="opciones">${COMPANIAS.map(c => `<button class="opcion ${quiz.compania === c.id ? 'on' : ''}" data-v="${c.id}"><span class="emo">${c.emo}</span><span><b>${c.label}</b></span></button>`).join('')}</div>
+        <div id="q-cuantos" style="display:${grupo ? '' : 'none'}">
+          <label class="lbl">¿Cuántos son en total (con vos)?</label>
+          <div class="stepper"><button onclick="cambiarPersonas(-1)" aria-label="Menos">−</button><span class="num" id="q-personas">${quiz.personas}</span><button onclick="cambiarPersonas(1)" aria-label="Más">+</button></div>
+        </div>`;
+    },
+    bind() {
+      bindOpciones(v => {
+        quiz.compania = v;
+        if (v === 'solo') quiz.personas = 1;
+        else if (v === 'pareja') quiz.personas = 2;
+        else if (quiz.personas < 2) quiz.personas = v === 'amigos' ? 4 : 3;
+        $('q-personas').textContent = quiz.personas;
+        $('q-cuantos').style.display = (v === 'amigos' || v === 'familia') ? '' : 'none';
+        decir({ amigos: '¡Con amigos! Las mejores anécdotas salen así.', pareja: 'Uy, plan romántico. Me encanta.', familia: 'Plan familiar: busco fiestas para todas las edades.', solo: 'Viajar solo es lo más. Vas a conocer gente seguro.' }[v]);
+      });
+    },
+    ok: () => !!quiz.compania,
+  },
+  {
+    id: 'cuando', titulo: '¿Cuándo querés rajar?', sub: 'Te muestro las fiestas que caen en esas fechas.',
+    burbuja: () => 'Vamos con las fechas.',
+    render() {
+      const ops = opcionesCuando();
+      return `<div class="opciones">${ops.map(o => `<button class="opcion ${quiz.cuando === o.id ? 'on' : ''}" data-v="${o.id}"><span class="emo">${o.emo}</span><span><b>${o.label}</b>${o.meses ? `<span class="sub">${o.meses.map(x => MESES[x - 1]).join(', ')}</span>` : ''}</span></button>`).join('')}</div>
+        <div id="q-mes-wrap" style="display:${quiz.cuando === 'mes' ? '' : 'none'}">
+          <label class="lbl" for="q-mes">¿Qué mes?</label>
+          <select class="input" id="q-mes">${MESES.map((n, i) => `<option value="${i + 1}" ${quiz.mes === i + 1 ? 'selected' : ''}>${n[0].toUpperCase() + n.slice(1)}</option>`).join('')}</select>
+        </div>`;
+    },
+    bind() {
+      bindOpciones(v => {
+        quiz.cuando = v;
+        $('q-mes-wrap').style.display = v === 'mes' ? '' : 'none';
+        if (v === 'mes' && !quiz.mes) quiz.mes = Number($('q-mes').value);
+        decir(v === 'ya' ? '¡Así me gusta, sin vueltas!' : v === 'verano' ? 'Verano es temporada alta de fiestas. Hay muchísimas.' : 'Anotado.');
+      });
+      const sel = $('q-mes'); if (sel) sel.onchange = () => { quiz.mes = Number(sel.value); };
+    },
+    ok: () => !!quiz.cuando,
+  },
+  {
+    id: 'duracion', titulo: '¿Cuánto tiempo te querés quedar?', sub: 'Así sé si conviene algo cerca o podemos ir lejos.',
+    burbuja: () => '¿Escapada o viaje largo?',
+    render() {
+      const ops = [
+        { id: 'corta', emo: '🏃', label: 'Escapada corta', sub: 'Un fin de semana (2 noches)' },
+        { id: 'larga', emo: '🗺️', label: 'Viaje largo', sub: '4 noches o más' },
+      ];
+      return `<div class="opciones">${ops.map(o => `<button class="opcion ${quiz.duracion === o.id ? 'on' : ''}" data-v="${o.id}"><span class="emo">${o.emo}</span><span><b>${o.label}</b><span class="sub">${o.sub}</span></span></button>`).join('')}</div>`;
+    },
+    bind() { bindOpciones(v => { quiz.duracion = v; decir(v === 'corta' ? 'Perfecto, busco cosas a pocas horas.' : '¡Viaje largo! Podemos cruzar el país si querés.'); }); },
+    ok: () => !!quiz.duracion,
+  },
+  {
+    id: 'presupuesto', titulo: '¿Cuánto querés gastar?', sub: 'El total del viaje: transporte, alojamiento, comida y entradas.',
+    burbuja: () => 'Hablemos de plata (sin vergüenza, eh).',
+    render() {
+      const grupo = quiz.personas > 1;
+      const sugeridos = [200000, 400000, 700000, 1200000];
+      return `<input class="input" id="q-monto" inputmode="numeric" placeholder="$ 0" value="${quiz.monto ? '$ ' + quiz.monto.toLocaleString('es-AR') : ''}">
+        <div class="chips" style="margin-top:10px">${sugeridos.map(s => `<button class="chip" data-m="${s}">${plata(s)}</button>`).join('')}</div>
+        ${grupo ? `<label class="lbl">Ese monto es...</label>
+        <div class="toggle" id="q-modo">
+          <button class="${quiz.modoPlata === 'persona' ? 'on' : ''}" data-m="persona">Lo mío (por persona)</button>
+          <button class="${quiz.modoPlata === 'grupo' ? 'on' : ''}" data-m="grupo">De todo el grupo</button>
+        </div>
+        <p class="tiny muted" style="margin-top:8px">Somos ${quiz.personas}: la nafta y la habitación se reparten entre todos.</p>` : ''}`;
+    },
+    bind() {
+      const inp = $('q-monto');
+      inp.oninput = () => {
+        const n = Number(inp.value.replace(/\D/g, '')) || 0;
+        quiz.monto = n;
+        inp.value = n ? '$ ' + n.toLocaleString('es-AR') : '';
+        actualizarBotonSiguiente();
+      };
+      document.querySelectorAll('#q-cuerpo .chip[data-m]').forEach(b => b.onclick = () => {
+        quiz.monto = Number(b.dataset.m);
+        inp.value = '$ ' + quiz.monto.toLocaleString('es-AR');
+        actualizarBotonSiguiente();
+      });
+      document.querySelectorAll('#q-modo button').forEach(b => b.onclick = () => {
+        quiz.modoPlata = b.dataset.m;
+        document.querySelectorAll('#q-modo button').forEach(x => x.classList.toggle('on', x === b));
+      });
+    },
+    ok: () => quiz.monto >= 10000,
+  },
+  {
+    id: 'transporte', titulo: '¿Cómo viajan esta vez?', sub: 'Lo saqué de tu perfil, pero podés cambiarlo para este viaje.',
+    burbuja: () => 'Última pregunta, lo prometo.',
+    render() {
+      return `<div class="opciones">${TRANSPORTES.map(t => `<button class="opcion ${quiz.transporte === t.id ? 'on' : ''}" data-v="${t.id}"><span class="emo">${t.emo}</span><span><b>${t.label}</b></span></button>`).join('')}</div>`;
+    },
+    bind() { bindOpciones(v => { quiz.transporte = v; decir(v === 'auto' ? '¡Road trip! Mate y playlist.' : v === 'micro' ? 'Micro: a dormir en el viaje y llegar fresco.' : 'Avión: vamos lejos entonces.'); }); },
+    ok: () => !!quiz.transporte,
+  },
+];
+
+function bindOpciones(cb) {
+  document.querySelectorAll('#q-cuerpo .opcion').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#q-cuerpo .opcion').forEach(x => x.classList.toggle('on', x === b));
+    cb(b.dataset.v);
+    actualizarBotonSiguiente();
+  });
+}
+function decir(txt) { $('q-burbuja').textContent = txt; pintarValijita('q-valijita', 'feliz'); }
+function cambiarPersonas(d) {
+  quiz.personas = Math.max(2, Math.min(15, quiz.personas + d));
+  $('q-personas').textContent = quiz.personas;
+}
+function actualizarBotonSiguiente() { $('q-siguiente').disabled = !PASOS[pasoActual].ok(); }
+
+function empezarQuiz(conservar) {
+  if (!datos.perfil) return abrirPerfil();
+  if (!conservar || !quiz.animo) {
+    quiz = { animo: null, compania: null, personas: 1, cuando: null, mes: null, duracion: null, monto: 0, modoPlata: 'persona', transporte: datos.perfil.transporte };
+  }
+  pasoActual = 0;
+  pintarPaso();
+  irA('s-quiz');
+}
+
+function pintarPaso() {
+  const p = PASOS[pasoActual];
+  $('q-paso').textContent = `Pregunta ${pasoActual + 1} de ${PASOS.length}`;
+  $('q-barra').style.width = `${((pasoActual + 1) / PASOS.length) * 100}%`;
+  $('q-titulo').textContent = p.titulo;
+  $('q-sub').textContent = p.sub;
+  $('q-burbuja').textContent = p.burbuja();
+  pintarValijita('q-valijita', 'normal');
+  $('q-cuerpo').innerHTML = p.render();
+  p.bind();
+  $('q-atras').style.visibility = pasoActual === 0 ? 'hidden' : 'visible';
+  $('q-siguiente').textContent = pasoActual === PASOS.length - 1 ? 'Buscar fiestas 🎉' : 'Siguiente';
+  actualizarBotonSiguiente();
+}
+function pasoAnterior() { if (pasoActual > 0) { pasoActual--; pintarPaso(); } }
+function pasoSiguiente() {
+  if (!PASOS[pasoActual].ok()) return;
+  if (pasoActual < PASOS.length - 1) { pasoActual++; pintarPaso(); }
+  else buscarFiestas();
+}
+
+/* =========================================================
+   MOTOR: FECHAS, DISTANCIA, COSTOS Y PUNTAJE (sin IA)
+   ========================================================= */
+function mesesElegidos() {
+  if (quiz.cuando === 'mes') return [quiz.mes || new Date().getMonth() + 1];
+  return opcionesCuando().find(o => o.id === quiz.cuando).meses;
+}
+
+function calcularViaje(f) {
+  const origen = datos.perfil.origen;
+  const linea = haversine(origen, f);
+  const kmRuta = linea * FACTOR_RUTA;
+  const n = quiz.personas;
+  const noches = quiz.duracion === 'corta' ? 2 : 4;
+  const fr = PRECIOS.factorRegion[f.region] || 1;
+  let transporteId = quiz.transporte;
+  let nota = '';
+  if (transporteId === 'avion' && kmRuta < 450) { transporteId = 'micro'; nota = 'Queda cerca: calculamos en micro, no conviene el avión.'; }
+
+  let transporte = 0;
+  if (kmRuta < 15) transporte = 0;
+  else if (transporteId === 'auto') {
+    const autos = Math.ceil(n / PRECIOS.personasPorAuto);
+    const nafta = kmRuta * 2 * PRECIOS.consumoAuto / 100 * PRECIOS.naftaLitro * autos;
+    transporte = nafta / n;
+  } else if (transporteId === 'micro') {
+    transporte = kmRuta * PRECIOS.microPorKm * 2;
+  } else {
+    transporte = Math.max(PRECIOS.avionMinimo, linea * PRECIOS.avionPorKm) * 2;
+  }
+
+  const vel = TRANSPORTES.find(t => t.id === transporteId).vel;
+  const horas = transporteId === 'avion' ? 2 + linea / vel : kmRuta / vel;
+
+  const comida = PRECIOS.comidaDia * fr * (noches + 1);
+  const nochesFiesta = Math.min(f.duracionDias, quiz.duracion === 'corta' ? 1 : 2);
+  const entradas = (f.entrada || 0) * nochesFiesta;
+  const base = transporte + comida + entradas;
+
+  const aloj = {
+    camping: PRECIOS.campingNoche * fr * noches,
+    hostel: PRECIOS.hostelNoche * fr * noches,
+    hotel: PRECIOS.hotelHabitacion * fr * noches / (n >= 2 ? 2 : 1),
+  };
+  const costos = { minimo: base + aloj.camping, medio: base + aloj.hostel, comodo: base + aloj.hotel };
+
+  const presupuestoPersona = quiz.modoPlata === 'grupo' && n > 1 ? quiz.monto / n : quiz.monto;
+  let semaforo, alojamiento, total;
+  if (presupuestoPersona >= costos.comodo) { semaforo = 'verde'; alojamiento = 'hotel'; total = costos.comodo; }
+  else if (presupuestoPersona >= costos.medio) { semaforo = 'verde'; alojamiento = 'hostel'; total = costos.medio; }
+  else if (presupuestoPersona >= costos.minimo) { semaforo = 'amarillo'; alojamiento = 'camping'; total = costos.minimo; }
+  else { semaforo = 'rojo'; alojamiento = 'camping'; total = costos.minimo; }
+
+  return {
+    kmRuta, linea, horas, transporteId, nota, noches, n,
+    detalle: { transporte, alojamiento: aloj[alojamiento], comida, entradas },
+    alojamiento, total, semaforo, falta: Math.max(0, costos.minimo - presupuestoPersona), presupuestoPersona,
+  };
+}
+
+function puntaje(f, v) {
+  let s = 0;
+  if (f.animos.includes(quiz.animo)) s += 4;
+  const gustos = datos.perfil.gustos.filter(g => f.categorias.includes(g)).length;
+  s += Math.min(gustos, 3) * 1.5;
+  if (f.idealPara.includes(quiz.compania)) s += 2;
+  else s -= 1.5;
+  if (quiz.duracion === 'corta') {
+    if (v.horas > 12) s -= 4; else if (v.horas > 7) s -= 2; else if (v.horas < 4) s += 1;
+  } else if (v.horas < 3) s -= 0.5;
+  s += v.semaforo === 'verde' ? 1.5 : v.semaforo === 'amarillo' ? 0 : -3;
+  return s;
+}
+
+/* =========================================================
+   RECOMENDACIÓN CON CLAUDE (Haiku), con respaldo local
+   ========================================================= */
+function armarPrompt(candidatas) {
+  const animo = ANIMOS.find(a => a.id === quiz.animo);
+  const comp = COMPANIAS.find(c => c.id === quiz.compania);
+  const gustos = datos.perfil.gustos.map(g => GUSTOS.find(x => x.id === g).label.replace(/^\S+\s/, '')).join(', ');
+  const lista = candidatas.map(({ f, v }) =>
+    `- id: ${f.id} | ${f.nombre} (${f.localidad}, ${f.provincia}) | ${f.fechaTexto} | ${f.categorias.join(', ')} | ${Math.round(v.kmRuta)} km, ~${Math.round(v.horas)} h | presupuesto: ${v.semaforo === 'rojo' ? 'NO alcanza' : 'alcanza'} | ${f.descripcion}`
+  ).join('\n');
+  return `Sos Valijita, la mascota de "Rajemos", una app argentina que recomienda fiestas populares. Hablás en español rioplatense, con calidez y humor, sin exagerar.
+
+Perfil del viaje:
+- Ganas: "${animo.label}" (${animo.sub})
+- Va: ${comp.label.toLowerCase()}${quiz.personas > 1 ? ` (${quiz.personas} personas)` : ''}
+- Duración: ${quiz.duracion === 'corta' ? 'escapada corta de fin de semana' : 'viaje largo'}
+- Le gusta: ${gustos}
+- Sale desde: ${datos.perfil.origen.nombre}
+
+Fiestas candidatas (ya filtradas por fecha):
+${lista}
+
+Elegí las 5 que mejor encajan con sus ganas y con quién va, priorizando las que le alcanza el presupuesto. Para cada una escribí "porque": una o dos frases cortas (máximo 35 palabras), dirigidas al usuario con "vos", que conecten la fiesta con sus ganas y su compañía. No inventes datos que no estén en la lista (fechas, precios, artistas).
+
+Respondé SOLO con JSON válido, sin texto antes ni después, con este formato:
+{"top":[{"id":"...","porque":"..."}]}`;
+}
+
+async function pedirAClaude(candidatas) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const r = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: armarPrompt(candidatas) }),
+      signal: ctrl.signal,
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data?.error?.message || `Error ${r.status}`);
+    const m = (data.text || '').match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('Respuesta sin JSON');
+    const json = JSON.parse(m[0]);
+    const ids = new Set(candidatas.map(c => c.f.id));
+    const top = (json.top || []).filter(t => ids.has(t.id) && typeof t.porque === 'string');
+    if (!top.length) throw new Error('Respuesta vacía');
+    return top;
+  } finally { clearTimeout(timer); }
+}
+
+function porqueLocal(f) {
+  const animo = ANIMOS.find(a => a.id === quiz.animo);
+  const comp = { amigos: 'con amigos', pareja: 'en pareja', familia: 'en familia', solo: 'solo/a' }[quiz.compania];
+  const pega = f.animos.includes(quiz.animo) ? `Pega justo con tus ganas de "${animo.label.toLowerCase()}"` : 'Es una de las fiestas que caen en tus fechas';
+  return `${pega}${f.idealPara.includes(quiz.compania) ? ` y es ideal para ir ${comp}` : ''}. ${f.descripcion}`;
+}
+
+const FRASES_CARGA = ['Buscando fiestas', 'Sacando cuentas de nafta', 'Probando empanadas', 'Mirando el mapa', 'Preguntándole a los del pueblo'];
+
+async function buscarFiestas() {
+  datos.ultimoQuiz = quiz; guardarDatos();
+  irA('s-cargando');
+  pintarValijita('cargando-valijita', 'pensando');
+  let i = 0;
+  $('cargando-frase').textContent = FRASES_CARGA[0];
+  const rot = setInterval(() => { i = (i + 1) % FRASES_CARGA.length; $('cargando-frase').textContent = FRASES_CARGA[i]; }, 1600);
+
+  const meses = mesesElegidos();
+  // Si la fiesta es este mes y ya terminó (campo opcional diaHasta), no cuenta
+  const hoy = new Date(), mesHoy = hoy.getMonth() + 1;
+  const yaPaso = (f, m) => m === mesHoy && f.diaHasta && f.diaHasta < hoy.getDate() && f.meses.at(-1) === m;
+  const enFecha = FIESTAS.filter(f => f.meses.some(m => meses.includes(m) && !yaPaso(f, m)));
+  const evaluadas = enFecha.map(f => { const v = calcularViaje(f); return { f, v, s: puntaje(f, v) }; })
+    .sort((a, b) => b.s - a.s);
+
+  let top = [];
+  let conIA = false;
+  const candidatas = evaluadas.slice(0, 10);
+  if (candidatas.length) {
+    try {
+      top = await pedirAClaude(candidatas);
+      conIA = true;
+    } catch (e) {
+      console.warn('Claude no respondió, uso la recomendación local:', e.message);
+      top = candidatas.slice(0, 5).map(c => ({ id: c.f.id, porque: porqueLocal(c.f) }));
+    }
+  }
+  clearInterval(rot);
+
+  const porqueDe = Object.fromEntries(top.map(t => [t.id, t.porque]));
+  const destacadas = top.map(t => evaluadas.find(e => e.f.id === t.id)).filter(Boolean);
+  const resto = evaluadas.filter(e => !porqueDe[e.f.id]);
+  resultados = { destacadas, resto, porqueDe, conIA, meses };
+  filtroActual = 'todas';
+  pintarResultados();
+  irA('s-resultados');
+}
+
+/* =========================================================
+   RESULTADOS Y DETALLE
+   ========================================================= */
+function etiquetaSemaforo(v) {
+  if (v.semaforo === 'verde') return `<span class="semaforo sem-verde">Te alcanza</span>`;
+  if (v.semaforo === 'amarillo') return `<span class="semaforo sem-amarillo">Justo (en camping)</span>`;
+  return `<span class="semaforo sem-rojo">No te alcanza: faltan ${plata(v.falta)}</span>`;
+}
+function textoTransporte(v) {
+  const t = TRANSPORTES.find(x => x.id === v.transporteId);
+  const h = v.horas < 1 ? 'menos de 1 h' : `~${Math.round(v.horas)} h`;
+  if (v.kmRuta < 15) return '📍 Estás ahí nomás';
+  const lejos = quiz.duracion === 'corta' && v.horas > 10 ? ' · lejos para un finde' : '';
+  return `${t.emo} ${Math.round(v.kmRuta).toLocaleString('es-AR')} km · ${h}${lejos}`;
+}
+
+function tarjeta(e, idx, destacada) {
+  const { f, v } = e;
+  const porque = resultados.porqueDe[f.id];
+  return `<button class="card fiesta-card" onclick="verDetalle('${f.id}')">
+    <div class="franja" style="background:${COLORES_FRANJA[idx % COLORES_FRANJA.length]}"></div>
+    <div class="cuerpo">
+      ${destacada && idx === 0 ? '<span class="badge-top">⭐ La que más te va</span>' : ''}
+      <h3>${esc(f.nombre)}</h3>
+      <div class="lugar">${esc(f.localidad)}, ${esc(f.provincia)} · ${esc(f.fechaTexto)}</div>
+      ${porque ? `<p class="porque">${esc(porque)}</p>` : '<div style="height:10px"></div>'}
+      <div class="datos"><span>${textoTransporte(v)}</span><span>💸 ≈ ${plata(v.total)} por persona</span></div>
+      ${etiquetaSemaforo(v)}
+    </div>
+  </button>`;
+}
+
+function pintarResultados() {
+  const { destacadas, resto, meses } = resultados;
+  const filtrar = arr => filtroActual === 'alcanza' ? arr.filter(e => e.v.semaforo !== 'rojo') : arr;
+  const animo = ANIMOS.find(a => a.id === quiz.animo);
+  const comp = COMPANIAS.find(c => c.id === quiz.compania);
+  const tr = TRANSPORTES.find(t => t.id === quiz.transporte);
+  $('r-resumen').innerHTML = [
+    `${animo.emo} ${animo.label}`,
+    `${comp.emo} ${comp.label}${quiz.personas > 1 ? ` (${quiz.personas})` : ''}`,
+    `📅 ${meses.map(m => MESES[m - 1]).join(', ')}`,
+    quiz.duracion === 'corta' ? '🏃 Escapada' : '🗺️ Viaje largo',
+    `💰 ${plata(quiz.monto)}${quiz.personas > 1 ? (quiz.modoPlata === 'grupo' ? ' el grupo' : ' c/u') : ''}`,
+    `${tr.emo} ${tr.label}`,
+  ].map(t => `<span>${esc(t)}</span>`).join('');
+  document.querySelectorAll('.filtros .chip').forEach(b => b.classList.toggle('on', b.dataset.filtro === filtroActual));
+
+  const d = filtrar(destacadas), r = filtrar(resto);
+  let html = '';
+  if (!destacadas.length && !resto.length) {
+    html = `<div class="card" style="text-align:center"><div class="valijita-wrap v-triste" style="width:90px;height:96px">${valijitaSVG('triste')}</div><p style="margin-top:10px">No encontré fiestas en esas fechas en mi lista. Probá con otro mes o con "Próximos 3 meses".</p></div>`;
+  } else {
+    if (d.length) html += d.map((e, i) => tarjeta(e, i, true)).join('');
+    else html += `<p class="aviso">Ninguna de las recomendadas te alcanza con ese presupuesto. Mirá las otras o subí un poco el monto.</p>`;
+    if (r.length) html += `<div class="seccion-titulo">Otras fiestas en esas fechas</div>` + r.map((e, i) => tarjeta(e, i + d.length, false)).join('');
+    if (!resultados.conIA) html += `<p class="tiny muted" style="margin-top:6px">Recomendación armada sin IA (no pude conectarme con Claude).</p>`;
+  }
+  $('r-lista').innerHTML = html;
+}
+
+function filtrarResultados(fl) { filtroActual = fl; pintarResultados(); }
+
+function verDetalle(id) {
+  const f = FIESTAS.find(x => x.id === id);
+  const todas = resultados.destacadas ? [...resultados.destacadas, ...resultados.resto] : [];
+  const e = todas.find(x => x.f.id === id);
+  const v = e ? e.v : (quiz.animo ? calcularViaje(f) : null);
+  pantallaPrevia = document.querySelector('.screen.on')?.id || 's-resultados';
+  const lugar = `${f.localidad.split(' (')[0]}, ${f.provincia}, Argentina`;
+  const adultos = v ? v.n : 2;
+  const origen = datos.perfil?.origen;
+  const links = [
+    [`🏨 Buscar alojamiento en Booking`, `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(lugar)}&group_adults=${adultos}`],
+    [`🏡 Buscar en Airbnb`, `https://www.airbnb.com.ar/s/${encodeURIComponent(lugar)}/homes?adults=${adultos}`],
+    [`🍽️ Dónde comer (Google Maps)`, `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('comida típica ' + lugar)}`],
+    [`🧭 Cómo llegar`, origen ? `https://www.google.com/maps/dir/?api=1&origin=${origen.lat},${origen.lng}&destination=${f.lat},${f.lng}` : `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lng}`],
+  ];
+  const nombresAloj = { hotel: 'hotel (habitación doble)', hostel: 'hostel o cabaña', camping: 'camping' };
+  const color = COLORES_FRANJA[FIESTAS.indexOf(f) % COLORES_FRANJA.length];
+  $('d-contenido').innerHTML = `
+    <div class="detalle-hero" style="background:${color}">
+      <h2>${esc(f.nombre)}</h2>
+      <div class="lugar">${esc(f.localidad)}, ${esc(f.provincia)}</div>
+      <div class="fecha">📅 ${esc(f.fechaTexto)}${f.confirmada ? '' : ' · <span style="font-weight:500;opacity:.85">fecha a confirmar</span>'}</div>
+    </div>
+    ${resultados.porqueDe?.[f.id] ? `<div class="row" style="align-items:flex-start;margin-bottom:14px"><div class="valijita-wrap mini">${valijitaSVG('feliz')}</div><div class="burbuja" style="margin-top:8px">${esc(resultados.porqueDe[f.id])}</div></div>` : ''}
+    <div class="card bloque"><h3>De qué se trata</h3><p>${esc(f.descripcion)}</p>
+      <div class="tags" style="margin-top:10px">${f.categorias.map(c => `<span class="tag">${esc(GUSTOS.find(g => g.id === c)?.label || c)}</span>`).join('')}</div></div>
+    ${v ? `<div class="card bloque"><h3>Cuánto te sale (por persona)</h3>
+      <table class="costos">
+        <tr><td>${TRANSPORTES.find(t => t.id === v.transporteId).emo} Transporte ida y vuelta${v.transporteId === 'auto' && v.n > 1 ? ` (nafta ÷ ${v.n})` : ''}</td><td>${plata(v.detalle.transporte)}</td></tr>
+        <tr><td>🛏️ ${v.noches} noches en ${nombresAloj[v.alojamiento]}</td><td>${plata(v.detalle.alojamiento)}</td></tr>
+        <tr><td>🥟 Comida (${v.noches + 1} días)</td><td>${plata(v.detalle.comida)}</td></tr>
+        <tr><td>🎟️ Entradas</td><td>${v.detalle.entradas ? plata(v.detalle.entradas) : 'Gratis'}</td></tr>
+        <tr class="total"><td>Total estimado</td><td>${plata(v.total)}</td></tr>
+      </table>
+      ${etiquetaSemaforo(v)}
+      <p class="tiny muted" style="margin-top:10px">${v.nota ? esc(v.nota) + ' ' : ''}Tu presupuesto: ${plata(v.presupuestoPersona)} por persona. Precios de referencia de ${PRECIOS.actualizado}.</p>
+    </div>` : ''}
+    <div class="card bloque"><h3>Qué comer</h3>
+      <div class="tags">${f.comidas.map(c => `<span class="tag" style="background:#FCF3E0;color:#8a6012">${esc(c)}</span>`).join('')}</div>
+      <p class="small" style="margin-top:10px">${esc(f.dondeComer)}</p></div>
+    <div class="card bloque"><h3>Planificá</h3><div class="links">${links.map(([t, u]) => `<a class="link-btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
+    <div class="card bloque"><h3>¿Ya estás ahí?</h3>
+      <p class="small muted" style="margin-bottom:10px">Sumá el sello a tu pasaporte y Valijita se pone contenta.</p>
+      <div class="stack">
+        <button class="btn btn-ocre" onclick="checkinGPS('${f.id}')">📍 Estoy acá (check-in)</button>
+        <button class="btn btn-ghost" onclick="abrirViaje('${f.id}')">Ya fui a esta fiesta</button>
+      </div></div>`;
+  irA('s-detalle');
+}
+function volverDeDetalle() { irA(pantallaPrevia === 's-detalle' ? 's-resultados' : pantallaPrevia); }
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+async function iniciar() {
+  try {
+    const r = await fetch('/data/fiestas.json');
+    FIESTAS = (await r.json()).fiestas;
+  } catch (e) {
+    toast('No pude cargar las fiestas. Revisá tu conexión.');
+  }
+  pintarValijita('splash-valijita', 'feliz');
+  if (datos.perfil) irA('s-home');
+  else irA('s-splash');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+}
+iniciar();
+</script>
+</body>
+</html>

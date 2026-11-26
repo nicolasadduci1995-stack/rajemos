@@ -1,0 +1,13 @@
+{
+  "name": "rajemos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rajemos: fiestas populares de Argentina recomendadas según tu ánimo, tu bolsillo y con quién vas.",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}
