@@ -1,6 +1,8 @@
 # Rajemos — contexto del proyecto
 
-PWA que recomienda fiestas populares de Argentina según el ánimo, con quién vas, cuándo, cuánto tiempo, el presupuesto y la distancia. La acompaña **Valijita**, una valija que se pone triste si hace mucho que no viajás.
+PWA con **el mapa de las fiestas populares de Argentina**: elegís meses, se iluminan las provincias que tienen fiestas en esas fechas, tocás una provincia y aparecen las fiestas en su localidad, y cada fiesta tiene una ficha con costos, alojamiento, comida, actividades y cómo llegar. Como opción secundaria, "No sé a dónde ir" abre un cuestionario y Claude recomienda. La acompaña **Valijita**, una valija canchera (anteojos de sol, gorra, stickers) que se pone triste si hace mucho que no viajás.
+
+- Rediseño del 26/11/2026: Nicolas no quería que fuera "preguntas → recomendaciones" como MyMood. Referencias de diseño: mapa ilustrado plano (íconos de paisaje, rutas, mar con barquitos) + mapa con límites de provincia claros y resaltado por color.
 
 - Dueño: Nicolas (no es desarrollador de profesión; explicar los pasos de forma simple y pedir confirmación antes de cambios grandes)
 - Idioma: español rioplatense (UI y comunicación)
@@ -14,8 +16,13 @@ PWA que recomienda fiestas populares de Argentina según el ánimo, con quién v
 /
 ├── index.html            App completa (HTML + CSS + JS vanilla en un solo archivo)
 ├── api/claude.js         Proxy serverless (Node) hacia la API de Anthropic, con el SDK oficial
-├── data/fiestas.json     Base de fiestas (45 fiestas, 18 provincias)
-├── icons/                Ícono (icon.svg + PNG 32/180/192/512), Valijita feliz sobre paisaje
+├── data/fiestas.json     Base de fiestas (45 fiestas, 18 provincias), con actividades
+├── data/provincias.geojson  Límites oficiales de provincias (IGN vía datos.gob.ar), con Malvinas, sin Antártida
+├── data/antartida.geojson   Sector antártico simplificado (recuadro del mapa)
+├── data/lugares.json     Alojamientos y lugares para comer cerca de cada fiesta (OpenStreetMap)
+├── scripts/build-mapa.mjs    Regenera los dos geojson desde la fuente oficial
+├── scripts/build-lugares.mjs Regenera lugares.json (correr al agregar fiestas o cada tanto)
+├── icons/                Ícono (icon.svg + PNG 32/180/192/512), Valijita canchera sobre paisaje
 ├── manifest.webmanifest  PWA instalable
 ├── sw.js                 Service worker: red primero, guardado si no hay señal; nunca guarda /api/
 ├── vercel.json           Builds + routes explícitos (cada carpeta nueva necesita su entrada)
@@ -25,16 +32,18 @@ PWA que recomienda fiestas populares de Argentina según el ánimo, con quién v
 
 - IA: modelo `claude-haiku-5-5` con `effort: low` (tarea simple: ordenar candidatas y escribir el "por qué"). Fijado en el servidor; el cliente solo manda el texto del prompt.
 - Proxy: el browser llama a `/api/claude` con `{ prompt }`; el servidor agrega `ANTHROPIC_API_KEY` (variable de entorno en Vercel). La key NUNCA va en el HTML ni en el repo. Acepta solo pedidos de `rajemos.vercel.app` y sus previews (y localhost fuera de producción), máximo 30 consultas por hora por IP.
-- Datos del usuario: todo en `localStorage` (clave `rajemos.v1`): perfil, último viaje, sellos, último cuestionario. Sin login en el MVP.
+- Mapa: SVG dibujado con `d3-geo` (cargado desde jsdelivr, proyección transversa de Mercator). Cada provincia se pinta con un degradado según su clima (`PAISAJE` y `AMB` en index.html), con íconos ilustrados (`ICONOS`) y rutas nacionales aproximadas (`RUTAS`).
+- Fotos: Wikimedia Commons (licencia libre), se buscan en vivo por nombre de la fiesta.
+- Datos del usuario: todo en `localStorage` (clave `rajemos.v1`): perfil, último viaje, sellos, meses elegidos, ajustes del cálculo (`calc`) y último cuestionario. Sin login todavía.
 
 ## Flujo
 
-1. Splash con Valijita → perfil (nombre opcional, ciudad de origen o GPS, transporte habitual, gustos, último viaje).
-2. Home: Valijita con el contador de días sin viajar, "Planear una escapada", "¡Volví de un viaje!" y el pasaporte de sellos.
-3. Cuestionario de 6 pasos: ánimo → con quién (y cuántos) → cuándo → duración → presupuesto (por persona o del grupo) → transporte (precargado del perfil).
-4. Motor local (sin IA): filtra por mes, calcula distancia, horas y costo por persona y arma un puntaje.
-5. Claude ordena las 10 mejores y elige 5 con un "por qué" en la voz de Valijita. Si Claude falla, hay respaldo local con texto armado.
-6. Resultados con semáforo de presupuesto y filtro "Me alcanza". Detalle con desglose de costos, qué comer, links (Booking, Airbnb, Google Maps) y check-in.
+1. Primera vez: splash con Valijita → perfil (nombre opcional, ciudad de origen o GPS, transporte habitual, gustos, último viaje).
+2. Pantalla principal = mapa. Arriba: chips de meses (multi-selección, "Todo el año"; por defecto mes actual + siguiente). Arriba a la derecha: Valijita con los días sin viajar (abre contador, pasaporte y "¡Volví de un viaje!").
+3. Provincias con fiestas en esos meses: color vivo + borde + badge con la cantidad. Las demás quedan apagadas.
+4. Tocar provincia: zoom, pines por localidad (color = en fecha, gris = otras fechas) y hoja inferior a media altura con la lista.
+5. Ficha de fiesta (pantalla completa) con pestañas: Resumen (fotos, en corto, check-in), Cuánto sale (personas, noches, transporte y presupuesto editables), Dónde dormir (precio por noche + lugares reales + Booking/Airbnb), Qué comer, Qué hacer, Cómo llegar (auto, micro, avión con aeropuerto más cercano), Opiniones (placeholder hasta tener login).
+6. "No sé a dónde ir": cuestionario de 6 pasos → motor local + Claude elige 5 con un "por qué" → lista; el mapa pasa a esos meses.
 
 ## Reglas del negocio
 
@@ -59,11 +68,13 @@ PWA que recomienda fiestas populares de Argentina según el ánimo, con quién v
 
 ## Pendientes
 
-- [ ] Deploy en Vercel (proyecto `rajemos`) y cargar `ANTHROPIC_API_KEY`
+- [x] Deploy en Vercel (proyecto `rajemos`) y cargar `ANTHROPIC_API_KEY` (25/11/2026)
+- [x] Rediseño con mapa (26/11/2026, rama `rediseno-mapa`)
+- [ ] Fase 2: login (Google) y opiniones: puntaje, comentarios y fotos de usuarios (Supabase propuesto)
 - [ ] Probar con 5-10 amigos
 - [ ] Revisar y ajustar `PRECIOS` con valores reales del mes
 - [ ] Verificar fechas 2027 de las fiestas de verano (enero y febrero)
-- [ ] Definir el diseño final de Valijita (hoy es un placeholder SVG)
+- [ ] Valijita: rediseñada canchera el 26/11/2026; falta validar el diseño con Nicolas
 - [ ] Fase 2: carga automática de fiestas (script con Claude + búsqueda web, con revisión humana)
 - [ ] Fase 2: login y perfiles unidos para viajar en grupo
 - [ ] Fase 2: más categorías de gustos, mapa con Leaflet, notificaciones de fiestas que se acercan
@@ -86,4 +97,6 @@ PWA que recomienda fiestas populares de Argentina según el ánimo, con quién v
 
 - Cambios chicos y probables. Antes de tocar algo grande, explicar qué se va a hacer.
 - Nunca poner API keys en el código ni en el repo.
-- Después de cada cambio, verificar la sintaxis del JS y probar el flujo completo (perfil → cuestionario → resultados → detalle).
+- Después de cada cambio, verificar la sintaxis del JS y probar el flujo completo (perfil → mapa → elegir meses → provincia → ficha con sus pestañas; y "No sé a dónde ir").
+- El script de la app es `<script type="module">`: las funciones no son globales. Para probar desde la consola existe `window.rajemos` (abrirFicha, elegirProvincia, volverAlPais, datos).
+- Los servidores públicos de OpenStreetMap (Overpass) fallan seguido: por eso los lugares se precalculan con `scripts/build-lugares.mjs` y no se consultan en vivo.

@@ -1,8 +1,8 @@
 // Service worker de Rajemos: guarda la app para que abra rápido y funcione sin señal.
 // Estrategia: primero la red (para tener siempre lo último) y, si no hay señal, lo guardado.
 // La IA (/api/) nunca se guarda.
-const CACHE = 'rajemos-v1';
-const ARCHIVOS = ['/', '/index.html', '/data/fiestas.json', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'rajemos-v2';
+const ARCHIVOS = ['/', '/index.html', '/data/fiestas.json', '/data/provincias.geojson', '/data/antartida.geojson', '/data/lugares.json', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

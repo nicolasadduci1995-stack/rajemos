@@ -1,366 +1,1894 @@
 {
-  "version": "2026-11-25",
+  "version": "2026-11-26",
   "nota": "Base inicial. Las fechas son las habituales de cada fiesta; la fecha exacta de cada edición hay que confirmarla (campo confirmada).",
   "fiestas": [
     {
-      "id": "folklore-cosquin", "nombre": "Festival Nacional de Folklore", "provincia": "Córdoba", "localidad": "Cosquín",
-      "lat": -31.245, "lng": -64.466, "meses": [1], "fechaTexto": "Últimas dos semanas de enero (9 lunas)", "confirmada": false,
-      "duracionDias": 9, "categorias": ["folklore", "nocturna"], "animos": ["bailar", "raices", "historia"], "idealPara": ["amigos", "pareja", "familia", "solo"],
-      "entrada": 25000, "region": "centro",
+      "id": "folklore-cosquin",
+      "nombre": "Festival Nacional de Folklore",
+      "provincia": "Córdoba",
+      "localidad": "Cosquín",
+      "lat": -31.245,
+      "lng": -64.466,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Últimas dos semanas de enero (9 lunas)",
+      "confirmada": false,
+      "duracionDias": 9,
+      "categorias": [
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "raices",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja",
+        "familia",
+        "solo"
+      ],
+      "entrada": 25000,
+      "region": "centro",
       "descripcion": "El festival de folklore más famoso del país: nueve noches en la Plaza Próspero Molina y peñas hasta el amanecer.",
-      "comidas": ["empanadas cordobesas", "locro", "choripán de peña"], "dondeComer": "Las peñas alrededor de la plaza y los puestos de la feria de artesanos."
+      "comidas": [
+        "empanadas cordobesas",
+        "locro",
+        "choripán de peña"
+      ],
+      "dondeComer": "Las peñas alrededor de la plaza y los puestos de la feria de artesanos.",
+      "actividades": [
+        "Noches en la Plaza Próspero Molina",
+        "Peñas hasta el amanecer",
+        "Subir al Cerro Pan de Azúcar",
+        "Balnearios del río Cosquín"
+      ]
     },
     {
-      "id": "doma-jesus-maria", "nombre": "Festival Nacional de Doma y Folklore", "provincia": "Córdoba", "localidad": "Jesús María",
-      "lat": -30.981, "lng": -64.094, "meses": [1], "fechaTexto": "Primera quincena de enero (10 noches)", "confirmada": false,
-      "duracionDias": 10, "categorias": ["gaucho", "folklore", "nocturna"], "animos": ["raices", "historia", "bailar"], "idealPara": ["amigos", "familia", "pareja"],
-      "entrada": 25000, "region": "centro",
+      "id": "doma-jesus-maria",
+      "nombre": "Festival Nacional de Doma y Folklore",
+      "provincia": "Córdoba",
+      "localidad": "Jesús María",
+      "lat": -30.981,
+      "lng": -64.094,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Primera quincena de enero (10 noches)",
+      "confirmada": false,
+      "duracionDias": 10,
+      "categorias": [
+        "gaucho",
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "raices",
+        "historia",
+        "bailar"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia",
+        "pareja"
+      ],
+      "entrada": 25000,
+      "region": "centro",
       "descripcion": "Jineteada, doma y grandes artistas del folklore en el anfiteatro José Hernández. Pura cultura gaucha.",
-      "comidas": ["asado con cuero", "empanadas", "pastelitos"], "dondeComer": "Los fogones y cantinas escolares del predio, a beneficio de las escuelas."
+      "comidas": [
+        "asado con cuero",
+        "empanadas",
+        "pastelitos"
+      ],
+      "dondeComer": "Los fogones y cantinas escolares del predio, a beneficio de las escuelas.",
+      "actividades": [
+        "Jineteada y doma en el anfiteatro",
+        "Estancia Jesuítica de Jesús María (Patrimonio UNESCO)",
+        "Fogones y cantinas escolares"
+      ]
     },
     {
-      "id": "vendimia-mendoza", "nombre": "Fiesta Nacional de la Vendimia", "provincia": "Mendoza", "localidad": "Mendoza",
-      "lat": -32.889, "lng": -68.845, "meses": [2, 3], "fechaTexto": "Fin de febrero y primer fin de semana de marzo (Acto Central)", "confirmada": false,
-      "duracionDias": 7, "categorias": ["bebidas", "gastronomia", "folklore"], "animos": ["comer", "historia", "bailar"], "idealPara": ["pareja", "amigos", "familia"],
-      "entrada": 30000, "region": "cuyo",
+      "id": "vendimia-mendoza",
+      "nombre": "Fiesta Nacional de la Vendimia",
+      "provincia": "Mendoza",
+      "localidad": "Mendoza",
+      "lat": -32.889,
+      "lng": -68.845,
+      "meses": [
+        2,
+        3
+      ],
+      "fechaTexto": "Fin de febrero y primer fin de semana de marzo (Acto Central)",
+      "confirmada": false,
+      "duracionDias": 7,
+      "categorias": [
+        "bebidas",
+        "gastronomia",
+        "folklore"
+      ],
+      "animos": [
+        "comer",
+        "historia",
+        "bailar"
+      ],
+      "idealPara": [
+        "pareja",
+        "amigos",
+        "familia"
+      ],
+      "entrada": 30000,
+      "region": "cuyo",
       "descripcion": "Carrusel, Vía Blanca y el Acto Central en el teatro griego Frank Romero Day. Ideal para combinar con bodegas.",
-      "comidas": ["chivito", "tomaticán", "vino malbec"], "dondeComer": "Bodegas del Valle de Uco y Luján de Cuyo con menú por pasos; en la ciudad, la calle Arístides."
+      "comidas": [
+        "chivito",
+        "tomaticán",
+        "vino malbec"
+      ],
+      "dondeComer": "Bodegas del Valle de Uco y Luján de Cuyo con menú por pasos; en la ciudad, la calle Arístides.",
+      "actividades": [
+        "Vía Blanca y Carrusel por el centro",
+        "Acto Central en el teatro griego",
+        "Recorrer bodegas de Luján de Cuyo",
+        "Paseo por el Parque General San Martín"
+      ]
     },
     {
-      "id": "cerveza-vgb", "nombre": "Fiesta Nacional de la Cerveza (Oktoberfest)", "provincia": "Córdoba", "localidad": "Villa General Belgrano",
-      "lat": -31.978, "lng": -64.556, "meses": [10], "fechaTexto": "Dos primeros fines de semana de octubre", "confirmada": false,
-      "duracionDias": 9, "categorias": ["bebidas", "gastronomia", "nocturna"], "animos": ["reir", "bailar", "comer"], "idealPara": ["amigos", "pareja"],
-      "entrada": 20000, "region": "centro",
+      "id": "cerveza-vgb",
+      "nombre": "Fiesta Nacional de la Cerveza (Oktoberfest)",
+      "provincia": "Córdoba",
+      "localidad": "Villa General Belgrano",
+      "lat": -31.978,
+      "lng": -64.556,
+      "meses": [
+        10
+      ],
+      "fechaTexto": "Dos primeros fines de semana de octubre",
+      "confirmada": false,
+      "duracionDias": 9,
+      "categorias": [
+        "bebidas",
+        "gastronomia",
+        "nocturna"
+      ],
+      "animos": [
+        "reir",
+        "bailar",
+        "comer"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja"
+      ],
+      "entrada": 20000,
+      "region": "centro",
       "descripcion": "El Oktoberfest argentino: cerveza artesanal, bandas típicas alemanas y desfiles en un pueblo de estilo centroeuropeo.",
-      "comidas": ["salchichas con chucrut", "strudel", "cerveza artesanal"], "dondeComer": "Las cervecerías de la avenida principal y las confiterías de repostería centroeuropea."
+      "comidas": [
+        "salchichas con chucrut",
+        "strudel",
+        "cerveza artesanal"
+      ],
+      "dondeComer": "Las cervecerías de la avenida principal y las confiterías de repostería centroeuropea.",
+      "actividades": [
+        "Desfiles típicos y bandas alemanas",
+        "Degustación de cervezas artesanales",
+        "Caminata a La Cumbrecita (a 40 km)"
+      ]
     },
     {
-      "id": "chocolate-alpino-vgb", "nombre": "Fiesta Nacional del Chocolate Alpino", "provincia": "Córdoba", "localidad": "Villa General Belgrano",
-      "lat": -31.978, "lng": -64.556, "meses": [7], "fechaTexto": "Vacaciones de invierno (julio)", "confirmada": false,
-      "duracionDias": 10, "categorias": ["gastronomia"], "animos": ["comer", "desenchufar"], "idealPara": ["familia", "pareja"],
-      "entrada": 0, "region": "centro",
+      "id": "chocolate-alpino-vgb",
+      "nombre": "Fiesta Nacional del Chocolate Alpino",
+      "provincia": "Córdoba",
+      "localidad": "Villa General Belgrano",
+      "lat": -31.978,
+      "lng": -64.556,
+      "meses": [
+        7
+      ],
+      "fechaTexto": "Vacaciones de invierno (julio)",
+      "confirmada": false,
+      "duracionDias": 10,
+      "categorias": [
+        "gastronomia"
+      ],
+      "animos": [
+        "comer",
+        "desenchufar"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja"
+      ],
+      "entrada": 0,
+      "region": "centro",
       "descripcion": "Chocolate en todas sus formas, chocolate caliente y ambiente de pueblo alpino en pleno invierno serrano.",
-      "comidas": ["chocolate en rama", "submarino", "torta selva negra"], "dondeComer": "Las casas de té y chocolaterías del centro."
+      "comidas": [
+        "chocolate en rama",
+        "submarino",
+        "torta selva negra"
+      ],
+      "dondeComer": "Las casas de té y chocolaterías del centro.",
+      "actividades": [
+        "Feria de chocolates y repostería",
+        "Paseo por el centro alpino",
+        "Excursión a La Cumbrecita, pueblo peatonal"
+      ]
     },
     {
-      "id": "tradicion-areco", "nombre": "Fiesta Nacional de la Tradición", "provincia": "Buenos Aires", "localidad": "San Antonio de Areco",
-      "lat": -34.250, "lng": -59.470, "meses": [11], "diaHasta": 16, "fechaTexto": "Alrededor del 10 de noviembre (Día de la Tradición)", "confirmada": false,
-      "duracionDias": 10, "categorias": ["gaucho", "folklore", "artesanias"], "animos": ["raices", "desenchufar", "historia"], "idealPara": ["familia", "pareja", "amigos", "solo"],
-      "entrada": 0, "region": "pampa",
+      "id": "tradicion-areco",
+      "nombre": "Fiesta Nacional de la Tradición",
+      "provincia": "Buenos Aires",
+      "localidad": "San Antonio de Areco",
+      "lat": -34.25,
+      "lng": -59.47,
+      "meses": [
+        11
+      ],
+      "diaHasta": 16,
+      "fechaTexto": "Alrededor del 10 de noviembre (Día de la Tradición)",
+      "confirmada": false,
+      "duracionDias": 10,
+      "categorias": [
+        "gaucho",
+        "folklore",
+        "artesanias"
+      ],
+      "animos": [
+        "raices",
+        "desenchufar",
+        "historia"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja",
+        "amigos",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "pampa",
       "descripcion": "Desfile gaucho, platería, jineteadas y pulperías en el pueblo más tradicionalista de la provincia.",
-      "comidas": ["asado", "empanadas", "pastelitos"], "dondeComer": "Las pulperías y boliches históricos del casco céntrico."
+      "comidas": [
+        "asado",
+        "empanadas",
+        "pastelitos"
+      ],
+      "dondeComer": "Las pulperías y boliches históricos del casco céntrico.",
+      "actividades": [
+        "Desfile gaucho del domingo",
+        "Talleres de platería y soguería",
+        "Museo Ricardo Güiraldes",
+        "Pulperías históricas"
+      ]
     },
     {
-      "id": "chamame-corrientes", "nombre": "Fiesta Nacional del Chamamé", "provincia": "Corrientes", "localidad": "Corrientes",
-      "lat": -27.469, "lng": -58.830, "meses": [1], "fechaTexto": "Mediados de enero (10 noches)", "confirmada": false,
-      "duracionDias": 10, "categorias": ["folklore", "nocturna"], "animos": ["bailar", "raices", "historia"], "idealPara": ["amigos", "pareja", "familia", "solo"],
-      "entrada": 15000, "region": "litoral",
+      "id": "chamame-corrientes",
+      "nombre": "Fiesta Nacional del Chamamé",
+      "provincia": "Corrientes",
+      "localidad": "Corrientes",
+      "lat": -27.469,
+      "lng": -58.83,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Mediados de enero (10 noches)",
+      "confirmada": false,
+      "duracionDias": 10,
+      "categorias": [
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "raices",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja",
+        "familia",
+        "solo"
+      ],
+      "entrada": 15000,
+      "region": "litoral",
       "descripcion": "Diez noches de chamamé en el anfiteatro Cocomarola, con sapucay incluido y bailanta hasta la madrugada.",
-      "comidas": ["chipá", "mbaipy", "sopa paraguaya"], "dondeComer": "Las cantinas de la costanera y los puestos de chipá cerca del anfiteatro."
+      "comidas": [
+        "chipá",
+        "mbaipy",
+        "sopa paraguaya"
+      ],
+      "dondeComer": "Las cantinas de la costanera y los puestos de chipá cerca del anfiteatro.",
+      "actividades": [
+        "Noches en el anfiteatro Cocomarola",
+        "Costanera al atardecer",
+        "Excursión a los Esteros del Iberá"
+      ]
     },
     {
-      "id": "carnaval-gualeguaychu", "nombre": "Carnaval del País", "provincia": "Entre Ríos", "localidad": "Gualeguaychú",
-      "lat": -33.009, "lng": -58.517, "meses": [1, 2], "fechaTexto": "Sábados de enero y febrero, más el fin de semana de carnaval", "confirmada": false,
-      "duracionDias": 1, "categorias": ["carnaval", "nocturna"], "animos": ["bailar", "reir", "historia"], "idealPara": ["amigos", "pareja", "familia"],
-      "entrada": 35000, "region": "litoral",
+      "id": "carnaval-gualeguaychu",
+      "nombre": "Carnaval del País",
+      "provincia": "Entre Ríos",
+      "localidad": "Gualeguaychú",
+      "lat": -33.009,
+      "lng": -58.517,
+      "meses": [
+        1,
+        2
+      ],
+      "fechaTexto": "Sábados de enero y febrero, más el fin de semana de carnaval",
+      "confirmada": false,
+      "duracionDias": 1,
+      "categorias": [
+        "carnaval",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "reir",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja",
+        "familia"
+      ],
+      "entrada": 35000,
+      "region": "litoral",
       "descripcion": "El carnaval más grande del país: comparsas, carrozas y plumas en el Corsódromo. Se combina con termas y playas de río.",
-      "comidas": ["pescado de río", "empanadas de surubí", "helado"], "dondeComer": "La costanera del río Gualeguaychú, con parrillas y bares."
+      "comidas": [
+        "pescado de río",
+        "empanadas de surubí",
+        "helado"
+      ],
+      "dondeComer": "La costanera del río Gualeguaychú, con parrillas y bares.",
+      "actividades": [
+        "Desfile de comparsas en el Corsódromo",
+        "Playas de río y balnearios",
+        "Termas de Gualeguaychú"
+      ]
     },
     {
-      "id": "carnaval-corrientes", "nombre": "Carnaval de Corrientes", "provincia": "Corrientes", "localidad": "Corrientes",
-      "lat": -27.469, "lng": -58.830, "meses": [2], "fechaTexto": "Fines de semana de febrero", "confirmada": false,
-      "duracionDias": 2, "categorias": ["carnaval", "nocturna"], "animos": ["bailar", "reir"], "idealPara": ["amigos", "pareja"],
-      "entrada": 20000, "region": "litoral",
+      "id": "carnaval-corrientes",
+      "nombre": "Carnaval de Corrientes",
+      "provincia": "Corrientes",
+      "localidad": "Corrientes",
+      "lat": -27.469,
+      "lng": -58.83,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Fines de semana de febrero",
+      "confirmada": false,
+      "duracionDias": 2,
+      "categorias": [
+        "carnaval",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "reir"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja"
+      ],
+      "entrada": 20000,
+      "region": "litoral",
       "descripcion": "Comparsas tradicionales que compiten en el Corsódromo Nolo Alías, la capital nacional del carnaval.",
-      "comidas": ["chipá", "chipá cuerito", "pacú a la parrilla"], "dondeComer": "La costanera y la zona del puerto."
+      "comidas": [
+        "chipá",
+        "chipá cuerito",
+        "pacú a la parrilla"
+      ],
+      "dondeComer": "La costanera y la zona del puerto.",
+      "actividades": [
+        "Comparsas en el Corsódromo Nolo Alías",
+        "Costanera y puente General Belgrano",
+        "Playas del río Paraná"
+      ]
     },
     {
-      "id": "sol-san-juan", "nombre": "Fiesta Nacional del Sol", "provincia": "San Juan", "localidad": "San Juan",
-      "lat": -31.537, "lng": -68.536, "meses": [2], "fechaTexto": "Segunda quincena de febrero", "confirmada": false,
-      "duracionDias": 5, "categorias": ["folklore", "bebidas", "nocturna"], "animos": ["bailar", "historia", "comer"], "idealPara": ["amigos", "familia", "pareja"],
-      "entrada": 15000, "region": "cuyo",
+      "id": "sol-san-juan",
+      "nombre": "Fiesta Nacional del Sol",
+      "provincia": "San Juan",
+      "localidad": "San Juan",
+      "lat": -31.537,
+      "lng": -68.536,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Segunda quincena de febrero",
+      "confirmada": false,
+      "duracionDias": 5,
+      "categorias": [
+        "folklore",
+        "bebidas",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "historia",
+        "comer"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia",
+        "pareja"
+      ],
+      "entrada": 15000,
+      "region": "cuyo",
       "descripcion": "Carrusel del Sol, espectáculo central y feria en el predio del Parque de Mayo. Sol, vino y diques cerca.",
-      "comidas": ["chivito", "empanadas sanjuaninas", "pasas y vino"], "dondeComer": "Las bodegas de la Ruta del Vino y los patios de comida del predio."
+      "comidas": [
+        "chivito",
+        "empanadas sanjuaninas",
+        "pasas y vino"
+      ],
+      "dondeComer": "Las bodegas de la Ruta del Vino y los patios de comida del predio.",
+      "actividades": [
+        "Carrusel del Sol",
+        "Ruta del Vino sanjuanina",
+        "Dique de Ullum: kayak y windsurf",
+        "Valle de la Luna (Ischigualasto)"
+      ]
     },
     {
-      "id": "pachamama-amaicha", "nombre": "Fiesta Nacional de la Pachamama", "provincia": "Tucumán", "localidad": "Amaicha del Valle",
-      "lat": -26.594, "lng": -65.919, "meses": [2], "fechaTexto": "Fin de semana de carnaval (febrero)", "confirmada": false,
-      "duracionDias": 4, "categorias": ["folklore", "religiosa", "naturaleza"], "animos": ["raices", "nuevo", "desenchufar"], "idealPara": ["pareja", "solo", "amigos"],
-      "entrada": 0, "region": "norte",
+      "id": "pachamama-amaicha",
+      "nombre": "Fiesta Nacional de la Pachamama",
+      "provincia": "Tucumán",
+      "localidad": "Amaicha del Valle",
+      "lat": -26.594,
+      "lng": -65.919,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Fin de semana de carnaval (febrero)",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "folklore",
+        "religiosa",
+        "naturaleza"
+      ],
+      "animos": [
+        "raices",
+        "nuevo",
+        "desenchufar"
+      ],
+      "idealPara": [
+        "pareja",
+        "solo",
+        "amigos"
+      ],
+      "entrada": 0,
+      "region": "norte",
       "descripcion": "Ceremonia ancestral de agradecimiento a la Madre Tierra en la comunidad indígena de Amaicha, con coplas y vino patero.",
-      "comidas": ["humita", "tamales", "vino patero"], "dondeComer": "Los comedores familiares del pueblo y las bodegas comunitarias."
+      "comidas": [
+        "humita",
+        "tamales",
+        "vino patero"
+      ],
+      "dondeComer": "Los comedores familiares del pueblo y las bodegas comunitarias.",
+      "actividades": [
+        "Ceremonia a la Pachamama",
+        "Ruinas de Quilmes",
+        "Bodegas comunitarias y vino patero"
+      ]
     },
     {
-      "id": "empanada-famailla", "nombre": "Fiesta Nacional de la Empanada", "provincia": "Tucumán", "localidad": "Famaillá",
-      "lat": -27.054, "lng": -65.403, "meses": [9], "fechaTexto": "Septiembre", "confirmada": false,
-      "duracionDias": 3, "categorias": ["gastronomia", "folklore"], "animos": ["comer", "reir", "raices"], "idealPara": ["amigos", "familia", "pareja"],
-      "entrada": 5000, "region": "norte",
+      "id": "empanada-famailla",
+      "nombre": "Fiesta Nacional de la Empanada",
+      "provincia": "Tucumán",
+      "localidad": "Famaillá",
+      "lat": -27.054,
+      "lng": -65.403,
+      "meses": [
+        9
+      ],
+      "fechaTexto": "Septiembre",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "gastronomia",
+        "folklore"
+      ],
+      "animos": [
+        "comer",
+        "reir",
+        "raices"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia",
+        "pareja"
+      ],
+      "entrada": 5000,
+      "region": "norte",
       "descripcion": "Concurso para elegir la mejor empanada tucumana, con miles de empanadas, música y peñas.",
-      "comidas": ["empanada tucumana de carne cortada a cuchillo", "humita", "locro"], "dondeComer": "Los stands del concurso: probá varias y votá."
+      "comidas": [
+        "empanada tucumana de carne cortada a cuchillo",
+        "humita",
+        "locro"
+      ],
+      "dondeComer": "Los stands del concurso: probá varias y votá.",
+      "actividades": [
+        "Concurso de la mejor empanada",
+        "Peñas y escenario mayor",
+        "Excursión a Tafí del Valle"
+      ]
     },
     {
-      "id": "poncho-catamarca", "nombre": "Fiesta Nacional e Internacional del Poncho", "provincia": "Catamarca", "localidad": "San Fernando del Valle de Catamarca",
-      "lat": -28.469, "lng": -65.779, "meses": [7], "fechaTexto": "Vacaciones de invierno (julio)", "confirmada": false,
-      "duracionDias": 7, "categorias": ["artesanias", "folklore", "gastronomia"], "animos": ["raices", "historia", "comer"], "idealPara": ["familia", "pareja", "amigos"],
-      "entrada": 10000, "region": "norte",
+      "id": "poncho-catamarca",
+      "nombre": "Fiesta Nacional e Internacional del Poncho",
+      "provincia": "Catamarca",
+      "localidad": "San Fernando del Valle de Catamarca",
+      "lat": -28.469,
+      "lng": -65.779,
+      "meses": [
+        7
+      ],
+      "fechaTexto": "Vacaciones de invierno (julio)",
+      "confirmada": false,
+      "duracionDias": 7,
+      "categorias": [
+        "artesanias",
+        "folklore",
+        "gastronomia"
+      ],
+      "animos": [
+        "raices",
+        "historia",
+        "comer"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja",
+        "amigos"
+      ],
+      "entrada": 10000,
+      "region": "norte",
       "descripcion": "Gran feria de tejedores y artesanos del país, con escenario de folklore todas las noches.",
-      "comidas": ["empanadas catamarqueñas", "nuez confitada", "dulce de cayote"], "dondeComer": "El patio de comidas del predio y las peñas del centro."
+      "comidas": [
+        "empanadas catamarqueñas",
+        "nuez confitada",
+        "dulce de cayote"
+      ],
+      "dondeComer": "El patio de comidas del predio y las peñas del centro.",
+      "actividades": [
+        "Feria de tejedores y artesanos",
+        "Escenario mayor de folklore",
+        "Cuesta del Portezuelo",
+        "Dique El Jumeal"
+      ]
     },
     {
-      "id": "chaya-la-rioja", "nombre": "Fiesta Nacional de la Chaya", "provincia": "La Rioja", "localidad": "La Rioja",
-      "lat": -29.413, "lng": -66.856, "meses": [2], "fechaTexto": "Semana de carnaval (febrero)", "confirmada": false,
-      "duracionDias": 4, "categorias": ["carnaval", "folklore", "nocturna"], "animos": ["reir", "bailar", "raices"], "idealPara": ["amigos"],
-      "entrada": 15000, "region": "norte",
+      "id": "chaya-la-rioja",
+      "nombre": "Fiesta Nacional de la Chaya",
+      "provincia": "La Rioja",
+      "localidad": "La Rioja",
+      "lat": -29.413,
+      "lng": -66.856,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Semana de carnaval (febrero)",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "carnaval",
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "reir",
+        "bailar",
+        "raices"
+      ],
+      "idealPara": [
+        "amigos"
+      ],
+      "entrada": 15000,
+      "region": "norte",
       "descripcion": "Carnaval riojano con harina, albahaca y agua: te vas a ensuciar seguro. Coplas, vidalas y mucha fiesta.",
-      "comidas": ["empanadas riojanas", "locro", "aloja"], "dondeComer": "Los patios criollos y las peñas que se arman en los barrios."
+      "comidas": [
+        "empanadas riojanas",
+        "locro",
+        "aloja"
+      ],
+      "dondeComer": "Los patios criollos y las peñas que se arman en los barrios.",
+      "actividades": [
+        "Chayadas con harina y albahaca",
+        "Topamiento de compadres y comadres",
+        "Talampaya, a 220 km"
+      ]
     },
     {
-      "id": "carnaval-humahuaca", "nombre": "Carnaval de la Quebrada", "provincia": "Jujuy", "localidad": "Humahuaca",
-      "lat": -23.205, "lng": -65.349, "meses": [2], "fechaTexto": "Semana de carnaval (febrero), del desentierro al entierro del Pujllay", "confirmada": false,
-      "duracionDias": 8, "categorias": ["carnaval", "folklore", "naturaleza"], "animos": ["bailar", "nuevo", "historia", "raices"], "idealPara": ["amigos", "solo"],
-      "entrada": 0, "region": "norte",
+      "id": "carnaval-humahuaca",
+      "nombre": "Carnaval de la Quebrada",
+      "provincia": "Jujuy",
+      "localidad": "Humahuaca",
+      "lat": -23.205,
+      "lng": -65.349,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Semana de carnaval (febrero), del desentierro al entierro del Pujllay",
+      "confirmada": false,
+      "duracionDias": 8,
+      "categorias": [
+        "carnaval",
+        "folklore",
+        "naturaleza"
+      ],
+      "animos": [
+        "bailar",
+        "nuevo",
+        "historia",
+        "raices"
+      ],
+      "idealPara": [
+        "amigos",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "norte",
       "descripcion": "Desentierro del diablo, comparsas, coplas, talco y serpentina por la Quebrada de Humahuaca. Una experiencia única.",
-      "comidas": ["tamales", "picante de llama", "chicha"], "dondeComer": "Los comedores familiares de Humahuaca, Tilcara y Maimará."
+      "comidas": [
+        "tamales",
+        "picante de llama",
+        "chicha"
+      ],
+      "dondeComer": "Los comedores familiares de Humahuaca, Tilcara y Maimará.",
+      "actividades": [
+        "Desentierro del Pujllay",
+        "Comparsas por la Quebrada",
+        "Cerro de los Siete Colores en Purmamarca",
+        "Serranía del Hornocal"
+      ]
     },
     {
-      "id": "estudiantes-jujuy", "nombre": "Fiesta Nacional de los Estudiantes", "provincia": "Jujuy", "localidad": "San Salvador de Jujuy",
-      "lat": -24.185, "lng": -65.299, "meses": [9], "fechaTexto": "Septiembre (alrededor del 21)", "confirmada": false,
-      "duracionDias": 7, "categorias": ["nocturna", "carnaval"], "animos": ["reir", "bailar", "historia"], "idealPara": ["amigos"],
-      "entrada": 0, "region": "norte",
+      "id": "estudiantes-jujuy",
+      "nombre": "Fiesta Nacional de los Estudiantes",
+      "provincia": "Jujuy",
+      "localidad": "San Salvador de Jujuy",
+      "lat": -24.185,
+      "lng": -65.299,
+      "meses": [
+        9
+      ],
+      "fechaTexto": "Septiembre (alrededor del 21)",
+      "confirmada": false,
+      "duracionDias": 7,
+      "categorias": [
+        "nocturna",
+        "carnaval"
+      ],
+      "animos": [
+        "reir",
+        "bailar",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos"
+      ],
+      "entrada": 0,
+      "region": "norte",
       "descripcion": "Desfile de carrozas armadas por estudiantes, elección de la reina y una ciudad entera de fiesta.",
-      "comidas": ["empanadas jujeñas", "tamales", "humita en chala"], "dondeComer": "El Mercado Municipal y las peñas del centro."
+      "comidas": [
+        "empanadas jujeñas",
+        "tamales",
+        "humita en chala"
+      ],
+      "dondeComer": "El Mercado Municipal y las peñas del centro.",
+      "actividades": [
+        "Desfile de carrozas",
+        "Elección de la reina",
+        "Excursión a la Quebrada de Humahuaca"
+      ]
     },
     {
-      "id": "milagro-salta", "nombre": "Fiesta del Señor y la Virgen del Milagro", "provincia": "Salta", "localidad": "Salta",
-      "lat": -24.789, "lng": -65.410, "meses": [9], "diaHasta": 15, "fechaTexto": "6 al 15 de septiembre (procesión el 15)", "confirmada": true,
-      "duracionDias": 10, "categorias": ["religiosa", "folklore"], "animos": ["raices", "historia", "desenchufar"], "idealPara": ["familia", "solo", "pareja"],
-      "entrada": 0, "region": "norte",
+      "id": "milagro-salta",
+      "nombre": "Fiesta del Señor y la Virgen del Milagro",
+      "provincia": "Salta",
+      "localidad": "Salta",
+      "lat": -24.789,
+      "lng": -65.41,
+      "meses": [
+        9
+      ],
+      "diaHasta": 15,
+      "fechaTexto": "6 al 15 de septiembre (procesión el 15)",
+      "confirmada": true,
+      "duracionDias": 10,
+      "categorias": [
+        "religiosa",
+        "folklore"
+      ],
+      "animos": [
+        "raices",
+        "historia",
+        "desenchufar"
+      ],
+      "idealPara": [
+        "familia",
+        "solo",
+        "pareja"
+      ],
+      "entrada": 0,
+      "region": "norte",
       "descripcion": "Una de las celebraciones religiosas más grandes del país: miles de peregrinos llegan caminando y la procesión del 15 es imponente.",
-      "comidas": ["empanadas salteñas", "locro", "tamales"], "dondeComer": "Las peñas de la calle Balcarce y el Mercado San Miguel."
+      "comidas": [
+        "empanadas salteñas",
+        "locro",
+        "tamales"
+      ],
+      "dondeComer": "Las peñas de la calle Balcarce y el Mercado San Miguel.",
+      "actividades": [
+        "Procesión del 15 de septiembre",
+        "Peregrinaciones que llegan caminando",
+        "Peñas de la calle Balcarce",
+        "Teleférico al Cerro San Bernardo"
+      ]
     },
     {
-      "id": "serenata-cafayate", "nombre": "Serenata a Cafayate", "provincia": "Salta", "localidad": "Cafayate",
-      "lat": -26.073, "lng": -65.976, "meses": [2], "fechaTexto": "Fines de febrero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["folklore", "bebidas", "naturaleza"], "animos": ["bailar", "comer", "historia"], "idealPara": ["amigos", "pareja"],
-      "entrada": 30000, "region": "norte",
+      "id": "serenata-cafayate",
+      "nombre": "Serenata a Cafayate",
+      "provincia": "Salta",
+      "localidad": "Cafayate",
+      "lat": -26.073,
+      "lng": -65.976,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Fines de febrero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "folklore",
+        "bebidas",
+        "naturaleza"
+      ],
+      "animos": [
+        "bailar",
+        "comer",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja"
+      ],
+      "entrada": 30000,
+      "region": "norte",
       "descripcion": "Festival de folklore entre viñedos de altura, en la bodega La Banda. Torrontés, guitarras y Quebrada de las Conchas.",
-      "comidas": ["torrontés", "cabrito", "quesillo con miel de caña"], "dondeComer": "Las bodegas boutique y los restaurantes de la plaza principal."
+      "comidas": [
+        "torrontés",
+        "cabrito",
+        "quesillo con miel de caña"
+      ],
+      "dondeComer": "Las bodegas boutique y los restaurantes de la plaza principal.",
+      "actividades": [
+        "Festival en la bodega La Banda",
+        "Bodegas de torrontés",
+        "Quebrada de las Conchas"
+      ]
     },
     {
-      "id": "nieve-bariloche", "nombre": "Fiesta Nacional de la Nieve", "provincia": "Río Negro", "localidad": "San Carlos de Bariloche",
-      "lat": -41.133, "lng": -71.310, "meses": [8], "fechaTexto": "Agosto", "confirmada": false,
-      "duracionDias": 10, "categorias": ["naturaleza", "nocturna"], "animos": ["nuevo", "historia", "reir"], "idealPara": ["amigos", "pareja", "familia"],
-      "entrada": 0, "region": "patagonia",
+      "id": "nieve-bariloche",
+      "nombre": "Fiesta Nacional de la Nieve",
+      "provincia": "Río Negro",
+      "localidad": "San Carlos de Bariloche",
+      "lat": -41.133,
+      "lng": -71.31,
+      "meses": [
+        8
+      ],
+      "fechaTexto": "Agosto",
+      "confirmada": false,
+      "duracionDias": 10,
+      "categorias": [
+        "naturaleza",
+        "nocturna"
+      ],
+      "animos": [
+        "nuevo",
+        "historia",
+        "reir"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja",
+        "familia"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "Bajada de antorchas en el Cerro Catedral, fuegos artificiales y competencias en la nieve.",
-      "comidas": ["trucha", "cordero patagónico", "fondue"], "dondeComer": "Las cervecerías de la calle Mitre y los refugios del Cerro Catedral."
+      "comidas": [
+        "trucha",
+        "cordero patagónico",
+        "fondue"
+      ],
+      "dondeComer": "Las cervecerías de la calle Mitre y los refugios del Cerro Catedral.",
+      "actividades": [
+        "Bajada de antorchas en el Cerro Catedral",
+        "Fuegos artificiales en el lago",
+        "Esquí y snowboard",
+        "Circuito Chico"
+      ]
     },
     {
-      "id": "chocolate-bariloche", "nombre": "Fiesta Nacional del Chocolate", "provincia": "Río Negro", "localidad": "San Carlos de Bariloche",
-      "lat": -41.133, "lng": -71.310, "meses": [3, 4], "fechaTexto": "Semana Santa", "confirmada": false,
-      "duracionDias": 4, "categorias": ["gastronomia", "naturaleza"], "animos": ["comer", "desenchufar"], "idealPara": ["familia", "pareja"],
-      "entrada": 0, "region": "patagonia",
+      "id": "chocolate-bariloche",
+      "nombre": "Fiesta Nacional del Chocolate",
+      "provincia": "Río Negro",
+      "localidad": "San Carlos de Bariloche",
+      "lat": -41.133,
+      "lng": -71.31,
+      "meses": [
+        3,
+        4
+      ],
+      "fechaTexto": "Semana Santa",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "gastronomia",
+        "naturaleza"
+      ],
+      "animos": [
+        "comer",
+        "desenchufar"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "La barra de chocolate más larga del mundo y el huevo de Pascua gigante, en el Centro Cívico.",
-      "comidas": ["chocolate en rama", "frutos rojos", "trucha"], "dondeComer": "Las chocolaterías de la calle Mitre."
+      "comidas": [
+        "chocolate en rama",
+        "frutos rojos",
+        "trucha"
+      ],
+      "dondeComer": "Las chocolaterías de la calle Mitre.",
+      "actividades": [
+        "La barra de chocolate más larga",
+        "Huevo de Pascua gigante",
+        "Cerro Campanario",
+        "Navegar el Nahuel Huapi"
+      ]
     },
     {
-      "id": "manzana-roca", "nombre": "Fiesta Nacional de la Manzana", "provincia": "Río Negro", "localidad": "General Roca",
-      "lat": -39.033, "lng": -67.583, "meses": [2, 3], "fechaTexto": "Fin de febrero o principios de marzo", "confirmada": false,
-      "duracionDias": 4, "categorias": ["gastronomia", "nocturna"], "animos": ["bailar", "reir"], "idealPara": ["amigos", "familia"],
-      "entrada": 15000, "region": "patagonia",
+      "id": "manzana-roca",
+      "nombre": "Fiesta Nacional de la Manzana",
+      "provincia": "Río Negro",
+      "localidad": "General Roca",
+      "lat": -39.033,
+      "lng": -67.583,
+      "meses": [
+        2,
+        3
+      ],
+      "fechaTexto": "Fin de febrero o principios de marzo",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "gastronomia",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "reir"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 15000,
+      "region": "patagonia",
       "descripcion": "La fiesta del Alto Valle con recitales nacionales y homenaje a la producción frutícola.",
-      "comidas": ["sidra", "dulce de manzana", "cordero"], "dondeComer": "Las chacras con venta directa y las parrillas del centro."
+      "comidas": [
+        "sidra",
+        "dulce de manzana",
+        "cordero"
+      ],
+      "dondeComer": "Las chacras con venta directa y las parrillas del centro.",
+      "actividades": [
+        "Recitales nacionales",
+        "Visita a chacras y galpones de empaque",
+        "Bodegas del Alto Valle"
+      ]
     },
     {
-      "id": "esquila-rio-mayo", "nombre": "Fiesta Nacional de la Esquila", "provincia": "Chubut", "localidad": "Río Mayo",
-      "lat": -45.686, "lng": -70.260, "meses": [1], "fechaTexto": "Mediados de enero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["gaucho", "naturaleza"], "animos": ["nuevo", "raices", "historia"], "idealPara": ["amigos", "solo"],
-      "entrada": 10000, "region": "patagonia",
+      "id": "esquila-rio-mayo",
+      "nombre": "Fiesta Nacional de la Esquila",
+      "provincia": "Chubut",
+      "localidad": "Río Mayo",
+      "lat": -45.686,
+      "lng": -70.26,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Mediados de enero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "gaucho",
+        "naturaleza"
+      ],
+      "animos": [
+        "nuevo",
+        "raices",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos",
+        "solo"
+      ],
+      "entrada": 10000,
+      "region": "patagonia",
       "descripcion": "Campeonato de esquila de ovejas, jineteada y cultura rural patagónica en plena estepa.",
-      "comidas": ["cordero al asador", "tortas fritas"], "dondeComer": "Los fogones del predio."
+      "comidas": [
+        "cordero al asador",
+        "tortas fritas"
+      ],
+      "dondeComer": "Los fogones del predio.",
+      "actividades": [
+        "Campeonato de esquila",
+        "Jineteada patagónica",
+        "Pesca en el río Mayo"
+      ]
     },
     {
-      "id": "fruta-fina-bolson", "nombre": "Fiesta Nacional del Lúpulo y la Fruta Fina", "provincia": "Río Negro", "localidad": "El Bolsón",
-      "lat": -41.964, "lng": -71.534, "meses": [1], "fechaTexto": "Fines de enero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["gastronomia", "bebidas", "naturaleza", "artesanias"], "animos": ["desenchufar", "comer", "nuevo"], "idealPara": ["pareja", "amigos", "solo"],
-      "entrada": 0, "region": "patagonia",
+      "id": "fruta-fina-bolson",
+      "nombre": "Fiesta Nacional del Lúpulo y la Fruta Fina",
+      "provincia": "Río Negro",
+      "localidad": "El Bolsón",
+      "lat": -41.964,
+      "lng": -71.534,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Fines de enero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "gastronomia",
+        "bebidas",
+        "naturaleza",
+        "artesanias"
+      ],
+      "animos": [
+        "desenchufar",
+        "comer",
+        "nuevo"
+      ],
+      "idealPara": [
+        "pareja",
+        "amigos",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "Frambuesas, cerezas, cerveza artesanal y la feria regional de artesanos en la comarca andina.",
-      "comidas": ["dulces de frutos rojos", "cerveza artesanal", "trucha"], "dondeComer": "La Feria Regional de la plaza Pagano y las cervecerías de la zona."
+      "comidas": [
+        "dulces de frutos rojos",
+        "cerveza artesanal",
+        "trucha"
+      ],
+      "dondeComer": "La Feria Regional de la plaza Pagano y las cervecerías de la zona.",
+      "actividades": [
+        "Feria Regional de artesanos",
+        "Cosecha de frutas finas",
+        "Cerro Piltriquitrón",
+        "Lago Puelo"
+      ]
     },
     {
-      "id": "salmon-camarones", "nombre": "Fiesta Nacional del Salmón", "provincia": "Chubut", "localidad": "Camarones",
-      "lat": -44.798, "lng": -65.711, "meses": [2], "fechaTexto": "Febrero (concurso de pesca)", "confirmada": false,
-      "duracionDias": 3, "categorias": ["naturaleza", "gastronomia"], "animos": ["desenchufar", "nuevo"], "idealPara": ["amigos", "familia", "solo"],
-      "entrada": 0, "region": "patagonia",
+      "id": "salmon-camarones",
+      "nombre": "Fiesta Nacional del Salmón",
+      "provincia": "Chubut",
+      "localidad": "Camarones",
+      "lat": -44.798,
+      "lng": -65.711,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Febrero (concurso de pesca)",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "naturaleza",
+        "gastronomia"
+      ],
+      "animos": [
+        "desenchufar",
+        "nuevo"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "Concurso de pesca de costa en un pueblito costero tranquilo, cerca de la reserva de pingüinos de Cabo Dos Bahías.",
-      "comidas": ["salmón de mar", "mariscos", "cordero"], "dondeComer": "Las cantinas del pueblo y el predio de la fiesta."
+      "comidas": [
+        "salmón de mar",
+        "mariscos",
+        "cordero"
+      ],
+      "dondeComer": "Las cantinas del pueblo y el predio de la fiesta.",
+      "actividades": [
+        "Concurso de pesca de costa",
+        "Pingüinera de Cabo Dos Bahías",
+        "Playas patagónicas"
+      ]
     },
     {
-      "id": "inmigrante-obera", "nombre": "Fiesta Nacional del Inmigrante", "provincia": "Misiones", "localidad": "Oberá",
-      "lat": -27.487, "lng": -55.120, "meses": [9], "fechaTexto": "Primera quincena de septiembre", "confirmada": false,
-      "duracionDias": 10, "categorias": ["gastronomia", "folklore"], "animos": ["comer", "nuevo", "historia"], "idealPara": ["familia", "amigos", "pareja"],
-      "entrada": 10000, "region": "litoral",
+      "id": "inmigrante-obera",
+      "nombre": "Fiesta Nacional del Inmigrante",
+      "provincia": "Misiones",
+      "localidad": "Oberá",
+      "lat": -27.487,
+      "lng": -55.12,
+      "meses": [
+        9
+      ],
+      "fechaTexto": "Primera quincena de septiembre",
+      "confirmada": false,
+      "duracionDias": 10,
+      "categorias": [
+        "gastronomia",
+        "folklore"
+      ],
+      "animos": [
+        "comer",
+        "nuevo",
+        "historia"
+      ],
+      "idealPara": [
+        "familia",
+        "amigos",
+        "pareja"
+      ],
+      "entrada": 10000,
+      "region": "litoral",
       "descripcion": "Las colectividades de Oberá (suecos, ucranianos, polacos, alemanes y más) muestran sus casas típicas, comidas y danzas.",
-      "comidas": ["varénikes", "kuchen", "comidas de colectividades"], "dondeComer": "Las casas típicas del Parque de las Naciones."
+      "comidas": [
+        "varénikes",
+        "kuchen",
+        "comidas de colectividades"
+      ],
+      "dondeComer": "Las casas típicas del Parque de las Naciones.",
+      "actividades": [
+        "Casas típicas de las colectividades",
+        "Danzas y trajes típicos",
+        "Saltos del Tabay"
+      ]
     },
     {
-      "id": "yerba-apostoles", "nombre": "Fiesta Nacional de la Yerba Mate", "provincia": "Misiones", "localidad": "Apóstoles",
-      "lat": -27.912, "lng": -55.754, "meses": [11], "fechaTexto": "Noviembre", "confirmada": false,
-      "duracionDias": 4, "categorias": ["gastronomia", "folklore", "naturaleza"], "animos": ["raices", "desenchufar"], "idealPara": ["familia", "pareja"],
-      "entrada": 5000, "region": "litoral",
+      "id": "yerba-apostoles",
+      "nombre": "Fiesta Nacional de la Yerba Mate",
+      "provincia": "Misiones",
+      "localidad": "Apóstoles",
+      "lat": -27.912,
+      "lng": -55.754,
+      "meses": [
+        11
+      ],
+      "fechaTexto": "Noviembre",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "gastronomia",
+        "folklore",
+        "naturaleza"
+      ],
+      "animos": [
+        "raices",
+        "desenchufar"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja"
+      ],
+      "entrada": 5000,
+      "region": "litoral",
       "descripcion": "La capital de la yerba celebra su cosecha con recitales, visitas a secaderos y elección de la reina.",
-      "comidas": ["chipá", "mate", "reviro"], "dondeComer": "Los puestos del predio y los establecimientos yerbateros que reciben visitas."
+      "comidas": [
+        "chipá",
+        "mate",
+        "reviro"
+      ],
+      "dondeComer": "Los puestos del predio y los establecimientos yerbateros que reciben visitas.",
+      "actividades": [
+        "Visita a secaderos de yerba",
+        "Recitales y elección de la reina",
+        "Ruinas jesuíticas de San Ignacio (a 100 km)"
+      ]
     },
     {
-      "id": "surubi-goya", "nombre": "Fiesta Nacional del Surubí", "provincia": "Corrientes", "localidad": "Goya",
-      "lat": -29.140, "lng": -59.265, "meses": [4, 5], "fechaTexto": "Fin de abril o principios de mayo", "confirmada": false,
-      "duracionDias": 4, "categorias": ["naturaleza", "gastronomia", "nocturna"], "animos": ["desenchufar", "reir", "nuevo"], "idealPara": ["amigos", "familia"],
-      "entrada": 10000, "region": "litoral",
+      "id": "surubi-goya",
+      "nombre": "Fiesta Nacional del Surubí",
+      "provincia": "Corrientes",
+      "localidad": "Goya",
+      "lat": -29.14,
+      "lng": -59.265,
+      "meses": [
+        4,
+        5
+      ],
+      "fechaTexto": "Fin de abril o principios de mayo",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "naturaleza",
+        "gastronomia",
+        "nocturna"
+      ],
+      "animos": [
+        "desenchufar",
+        "reir",
+        "nuevo"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 10000,
+      "region": "litoral",
       "descripcion": "Uno de los concursos de pesca con devolución más grandes del mundo, con espectáculos musicales todas las noches.",
-      "comidas": ["surubí a la parrilla", "chipá", "milanesa de pescado"], "dondeComer": "Los bodegones de pescado frente al río."
+      "comidas": [
+        "surubí a la parrilla",
+        "chipá",
+        "milanesa de pescado"
+      ],
+      "dondeComer": "Los bodegones de pescado frente al río.",
+      "actividades": [
+        "Concurso de pesca con devolución",
+        "Shows en el predio",
+        "Paseo náutico por el Paraná"
+      ]
     },
     {
-      "id": "dorado-paso-patria", "nombre": "Fiesta Nacional del Dorado", "provincia": "Corrientes", "localidad": "Paso de la Patria",
-      "lat": -27.316, "lng": -58.573, "meses": [8], "fechaTexto": "Agosto", "confirmada": false,
-      "duracionDias": 3, "categorias": ["naturaleza", "gastronomia"], "animos": ["desenchufar", "nuevo"], "idealPara": ["amigos", "solo"],
-      "entrada": 0, "region": "litoral",
+      "id": "dorado-paso-patria",
+      "nombre": "Fiesta Nacional del Dorado",
+      "provincia": "Corrientes",
+      "localidad": "Paso de la Patria",
+      "lat": -27.316,
+      "lng": -58.573,
+      "meses": [
+        8
+      ],
+      "fechaTexto": "Agosto",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "naturaleza",
+        "gastronomia"
+      ],
+      "animos": [
+        "desenchufar",
+        "nuevo"
+      ],
+      "idealPara": [
+        "amigos",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "litoral",
       "descripcion": "Concurso internacional de pesca del dorado sobre el río Paraná, con ambiente de camping y fogón.",
-      "comidas": ["dorado a la parrilla", "chipá"], "dondeComer": "Las cantinas de la costa y los clubes de pesca."
+      "comidas": [
+        "dorado a la parrilla",
+        "chipá"
+      ],
+      "dondeComer": "Las cantinas de la costa y los clubes de pesca.",
+      "actividades": [
+        "Concurso internacional de pesca",
+        "Playas sobre el Paraná",
+        "Fogón y camping"
+      ]
     },
     {
-      "id": "penas-villa-maria", "nombre": "Festival Internacional de Peñas", "provincia": "Córdoba", "localidad": "Villa María",
-      "lat": -32.411, "lng": -63.243, "meses": [2], "fechaTexto": "Principios de febrero", "confirmada": false,
-      "duracionDias": 5, "categorias": ["folklore", "nocturna"], "animos": ["bailar", "reir", "historia"], "idealPara": ["amigos", "pareja"],
-      "entrada": 30000, "region": "centro",
+      "id": "penas-villa-maria",
+      "nombre": "Festival Internacional de Peñas",
+      "provincia": "Córdoba",
+      "localidad": "Villa María",
+      "lat": -32.411,
+      "lng": -63.243,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Principios de febrero",
+      "confirmada": false,
+      "duracionDias": 5,
+      "categorias": [
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "reir",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja"
+      ],
+      "entrada": 30000,
+      "region": "centro",
       "descripcion": "Grandes nombres del folklore y el pop en el anfiteatro de la costanera, más peñas que no cierran.",
-      "comidas": ["choripán", "empanadas", "fernet"], "dondeComer": "Las peñas del predio y los bares de la costanera del río Ctalamochita."
+      "comidas": [
+        "choripán",
+        "empanadas",
+        "fernet"
+      ],
+      "dondeComer": "Las peñas del predio y los bares de la costanera del río Ctalamochita.",
+      "actividades": [
+        "Escenario mayor en el anfiteatro",
+        "Peñas del predio",
+        "Costanera del río Ctalamochita"
+      ]
     },
     {
-      "id": "salame-mercedes", "nombre": "Fiesta Nacional del Salame Quintero", "provincia": "Buenos Aires", "localidad": "Mercedes",
-      "lat": -34.651, "lng": -59.430, "meses": [9], "fechaTexto": "Septiembre", "confirmada": false,
-      "duracionDias": 2, "categorias": ["gastronomia", "gaucho"], "animos": ["comer", "reir"], "idealPara": ["amigos", "familia", "pareja"],
-      "entrada": 0, "region": "pampa",
+      "id": "salame-mercedes",
+      "nombre": "Fiesta Nacional del Salame Quintero",
+      "provincia": "Buenos Aires",
+      "localidad": "Mercedes",
+      "lat": -34.651,
+      "lng": -59.43,
+      "meses": [
+        9
+      ],
+      "fechaTexto": "Septiembre",
+      "confirmada": false,
+      "duracionDias": 2,
+      "categorias": [
+        "gastronomia",
+        "gaucho"
+      ],
+      "animos": [
+        "comer",
+        "reir"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia",
+        "pareja"
+      ],
+      "entrada": 0,
+      "region": "pampa",
       "descripcion": "Concurso del mejor salame casero, picadas gigantes y música. Una escapada corta desde Buenos Aires.",
-      "comidas": ["salame quintero", "picada", "vino de la casa"], "dondeComer": "Los almacenes de ramos generales y pulperías de la zona."
+      "comidas": [
+        "salame quintero",
+        "picada",
+        "vino de la casa"
+      ],
+      "dondeComer": "Los almacenes de ramos generales y pulperías de la zona.",
+      "actividades": [
+        "Concurso de salame casero",
+        "Picadas y degustaciones",
+        "Pulperías y almacenes de campo"
+      ]
     },
     {
-      "id": "ternero-ayacucho", "nombre": "Fiesta Nacional del Ternero", "provincia": "Buenos Aires", "localidad": "Ayacucho",
-      "lat": -37.150, "lng": -58.488, "meses": [2], "fechaTexto": "Febrero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["gaucho", "folklore", "nocturna"], "animos": ["raices", "bailar"], "idealPara": ["amigos", "familia"],
-      "entrada": 15000, "region": "pampa",
+      "id": "ternero-ayacucho",
+      "nombre": "Fiesta Nacional del Ternero",
+      "provincia": "Buenos Aires",
+      "localidad": "Ayacucho",
+      "lat": -37.15,
+      "lng": -58.488,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Febrero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "gaucho",
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "raices",
+        "bailar"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 15000,
+      "region": "pampa",
       "descripcion": "Día de la yerra, desfile de tropillas, destrezas criollas y recitales en el corazón ganadero bonaerense.",
-      "comidas": ["asado", "empanadas", "tortas fritas"], "dondeComer": "Los fogones del predio y las parrillas del pueblo."
+      "comidas": [
+        "asado",
+        "empanadas",
+        "tortas fritas"
+      ],
+      "dondeComer": "Los fogones del predio y las parrillas del pueblo.",
+      "actividades": [
+        "Día de la yerra",
+        "Desfile de tropillas",
+        "Destrezas criollas",
+        "Recitales folklóricos"
+      ]
     },
     {
-      "id": "pastelito-gouin", "nombre": "Fiesta Nacional del Pastelito", "provincia": "Buenos Aires", "localidad": "Gouin (Carmen de Areco)",
-      "lat": -34.490, "lng": -59.800, "meses": [12], "diaHasta": 8, "fechaTexto": "Primer fin de semana de diciembre", "confirmada": false,
-      "duracionDias": 2, "categorias": ["gastronomia", "gaucho"], "animos": ["comer", "desenchufar", "raices"], "idealPara": ["familia", "pareja", "amigos"],
-      "entrada": 0, "region": "pampa",
+      "id": "pastelito-gouin",
+      "nombre": "Fiesta Nacional del Pastelito",
+      "provincia": "Buenos Aires",
+      "localidad": "Gouin (Carmen de Areco)",
+      "lat": -34.49,
+      "lng": -59.8,
+      "meses": [
+        12
+      ],
+      "diaHasta": 8,
+      "fechaTexto": "Primer fin de semana de diciembre",
+      "confirmada": false,
+      "duracionDias": 2,
+      "categorias": [
+        "gastronomia",
+        "gaucho"
+      ],
+      "animos": [
+        "comer",
+        "desenchufar",
+        "raices"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja",
+        "amigos"
+      ],
+      "entrada": 0,
+      "region": "pampa",
       "descripcion": "Un pueblito de campo que se llena de pastelitos caseros, música criolla y destrezas gauchas.",
-      "comidas": ["pastelitos de membrillo y batata", "asado", "pan casero"], "dondeComer": "Los puestos de las instituciones del pueblo, en la fiesta misma."
+      "comidas": [
+        "pastelitos de membrillo y batata",
+        "asado",
+        "pan casero"
+      ],
+      "dondeComer": "Los puestos de las instituciones del pueblo, en la fiesta misma.",
+      "actividades": [
+        "Concurso de pastelitos caseros",
+        "Destrezas gauchas",
+        "Paseo por un pueblo rural de calles de tierra"
+      ]
     },
     {
-      "id": "trigo-leones", "nombre": "Fiesta Nacional del Trigo", "provincia": "Córdoba", "localidad": "Leones",
-      "lat": -32.660, "lng": -62.300, "meses": [2], "fechaTexto": "Febrero", "confirmada": false,
-      "duracionDias": 4, "categorias": ["nocturna", "gastronomia"], "animos": ["bailar", "reir"], "idealPara": ["amigos", "familia"],
-      "entrada": 20000, "region": "centro",
+      "id": "trigo-leones",
+      "nombre": "Fiesta Nacional del Trigo",
+      "provincia": "Córdoba",
+      "localidad": "Leones",
+      "lat": -32.66,
+      "lng": -62.3,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Febrero",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "nocturna",
+        "gastronomia"
+      ],
+      "animos": [
+        "bailar",
+        "reir"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 20000,
+      "region": "centro",
       "descripcion": "Una de las fiestas nacionales más antiguas, con recitales de primer nivel y desfile de carrozas.",
-      "comidas": ["pan casero", "pastas", "asado"], "dondeComer": "Las cantinas del predio y los clubes del pueblo."
+      "comidas": [
+        "pan casero",
+        "pastas",
+        "asado"
+      ],
+      "dondeComer": "Las cantinas del predio y los clubes del pueblo.",
+      "actividades": [
+        "Recitales de primer nivel",
+        "Desfile de carrozas",
+        "Elección de la reina nacional"
+      ]
     },
     {
-      "id": "flor-escobar", "nombre": "Fiesta Nacional de la Flor", "provincia": "Buenos Aires", "localidad": "Escobar",
-      "lat": -34.348, "lng": -58.795, "meses": [9, 10], "fechaTexto": "Fines de septiembre a mediados de octubre", "confirmada": false,
-      "duracionDias": 15, "categorias": ["naturaleza", "gastronomia"], "animos": ["desenchufar", "comer"], "idealPara": ["familia", "pareja"],
-      "entrada": 8000, "region": "pampa",
+      "id": "flor-escobar",
+      "nombre": "Fiesta Nacional de la Flor",
+      "provincia": "Buenos Aires",
+      "localidad": "Escobar",
+      "lat": -34.348,
+      "lng": -58.795,
+      "meses": [
+        9,
+        10
+      ],
+      "fechaTexto": "Fines de septiembre a mediados de octubre",
+      "confirmada": false,
+      "duracionDias": 15,
+      "categorias": [
+        "naturaleza",
+        "gastronomia"
+      ],
+      "animos": [
+        "desenchufar",
+        "comer"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja"
+      ],
+      "entrada": 8000,
+      "region": "pampa",
       "descripcion": "Exposición de flores y plantas organizada por floricultores, con la colectividad japonesa como gran protagonista.",
-      "comidas": ["comida japonesa", "dulces caseros"], "dondeComer": "El patio de comidas de las colectividades dentro de la fiesta."
+      "comidas": [
+        "comida japonesa",
+        "dulces caseros"
+      ],
+      "dondeComer": "El patio de comidas de las colectividades dentro de la fiesta.",
+      "actividades": [
+        "Exposición de flores y plantas",
+        "Jardín japonés",
+        "Patio de comidas de colectividades"
+      ]
     },
     {
-      "id": "cereza-los-antiguos", "nombre": "Fiesta Nacional de la Cereza", "provincia": "Santa Cruz", "localidad": "Los Antiguos",
-      "lat": -46.548, "lng": -71.627, "meses": [1], "fechaTexto": "Primera quincena de enero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["gastronomia", "naturaleza", "artesanias"], "animos": ["desenchufar", "nuevo", "comer"], "idealPara": ["pareja", "familia", "solo"],
-      "entrada": 0, "region": "patagonia",
+      "id": "cereza-los-antiguos",
+      "nombre": "Fiesta Nacional de la Cereza",
+      "provincia": "Santa Cruz",
+      "localidad": "Los Antiguos",
+      "lat": -46.548,
+      "lng": -71.627,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Primera quincena de enero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "gastronomia",
+        "naturaleza",
+        "artesanias"
+      ],
+      "animos": [
+        "desenchufar",
+        "nuevo",
+        "comer"
+      ],
+      "idealPara": [
+        "pareja",
+        "familia",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "Cosecha de cerezas a orillas del Lago Buenos Aires, con feria de productores y artesanos.",
-      "comidas": ["cerezas", "dulce de cereza", "cordero patagónico"], "dondeComer": "Las chacras que venden directo y los comedores del pueblo."
+      "comidas": [
+        "cerezas",
+        "dulce de cereza",
+        "cordero patagónico"
+      ],
+      "dondeComer": "Las chacras que venden directo y los comedores del pueblo.",
+      "actividades": [
+        "Cosecha de cerezas en chacras",
+        "Lago Buenos Aires",
+        "Feria de productores y artesanos"
+      ]
     },
     {
-      "id": "montanes-smandes", "nombre": "Fiesta Nacional del Montañés", "provincia": "Neuquén", "localidad": "San Martín de los Andes",
-      "lat": -40.157, "lng": -71.353, "meses": [2], "fechaTexto": "Febrero", "confirmada": false,
-      "duracionDias": 4, "categorias": ["naturaleza", "folklore"], "animos": ["desenchufar", "nuevo", "historia"], "idealPara": ["familia", "pareja", "amigos"],
-      "entrada": 0, "region": "patagonia",
+      "id": "montanes-smandes",
+      "nombre": "Fiesta Nacional del Montañés",
+      "provincia": "Neuquén",
+      "localidad": "San Martín de los Andes",
+      "lat": -40.157,
+      "lng": -71.353,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Febrero",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "naturaleza",
+        "folklore"
+      ],
+      "animos": [
+        "desenchufar",
+        "nuevo",
+        "historia"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja",
+        "amigos"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "Homenaje a los pioneros de la montaña con competencias de hacheros, desfile y música, frente al lago Lácar.",
-      "comidas": ["trucha", "ahumados", "cordero"], "dondeComer": "Los restaurantes de la avenida San Martín y la costanera del lago."
+      "comidas": [
+        "trucha",
+        "ahumados",
+        "cordero"
+      ],
+      "dondeComer": "Los restaurantes de la avenida San Martín y la costanera del lago.",
+      "actividades": [
+        "Competencia de hacheros",
+        "Desfile de pioneros",
+        "Playa del lago Lácar",
+        "Mirador Bandurrias"
+      ]
     },
     {
-      "id": "confluencia-neuquen", "nombre": "Fiesta Nacional de la Confluencia", "provincia": "Neuquén", "localidad": "Neuquén",
-      "lat": -38.951, "lng": -68.059, "meses": [2], "fechaTexto": "Principios de febrero", "confirmada": false,
-      "duracionDias": 4, "categorias": ["nocturna", "naturaleza"], "animos": ["bailar", "reir", "historia"], "idealPara": ["amigos"],
-      "entrada": 0, "region": "patagonia",
+      "id": "confluencia-neuquen",
+      "nombre": "Fiesta Nacional de la Confluencia",
+      "provincia": "Neuquén",
+      "localidad": "Neuquén",
+      "lat": -38.951,
+      "lng": -68.059,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Principios de febrero",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "nocturna",
+        "naturaleza"
+      ],
+      "animos": [
+        "bailar",
+        "reir",
+        "historia"
+      ],
+      "idealPara": [
+        "amigos"
+      ],
+      "entrada": 0,
+      "region": "patagonia",
       "descripcion": "Festival gratuito con grandes artistas nacionales en el Paseo de la Costa, donde se unen los ríos Limay y Neuquén.",
-      "comidas": ["chivito neuquino", "cordero", "vinos patagónicos"], "dondeComer": "Los foodtrucks del predio y las bodegas de San Patricio del Chañar."
+      "comidas": [
+        "chivito neuquino",
+        "cordero",
+        "vinos patagónicos"
+      ],
+      "dondeComer": "Los foodtrucks del predio y las bodegas de San Patricio del Chañar.",
+      "actividades": [
+        "Recitales gratis en el Paseo de la Costa",
+        "Bodegas de San Patricio del Chañar",
+        "Playas del río Limay"
+      ]
     },
     {
-      "id": "algodon-saenz-pena", "nombre": "Fiesta Nacional del Algodón", "provincia": "Chaco", "localidad": "Presidencia Roque Sáenz Peña",
-      "lat": -26.785, "lng": -60.438, "meses": [5], "fechaTexto": "Mayo", "confirmada": false,
-      "duracionDias": 4, "categorias": ["folklore", "nocturna"], "animos": ["bailar", "raices"], "idealPara": ["amigos", "familia"],
-      "entrada": 10000, "region": "litoral",
+      "id": "algodon-saenz-pena",
+      "nombre": "Fiesta Nacional del Algodón",
+      "provincia": "Chaco",
+      "localidad": "Presidencia Roque Sáenz Peña",
+      "lat": -26.785,
+      "lng": -60.438,
+      "meses": [
+        5
+      ],
+      "fechaTexto": "Mayo",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "raices"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 10000,
+      "region": "litoral",
       "descripcion": "Celebra la cultura algodonera chaqueña con recitales, elección de la reina y una ciudad famosa por sus termas.",
-      "comidas": ["chipá", "empanadas chaqueñas", "pacú"], "dondeComer": "El predio de la fiesta y la zona del complejo termal."
+      "comidas": [
+        "chipá",
+        "empanadas chaqueñas",
+        "pacú"
+      ],
+      "dondeComer": "El predio de la fiesta y la zona del complejo termal.",
+      "actividades": [
+        "Recitales y elección de la reina",
+        "Complejo termal",
+        "Parque Nacional Chaco (a 120 km)"
+      ]
     },
     {
-      "id": "chacarera-santiago", "nombre": "Festival Nacional de la Chacarera", "provincia": "Santiago del Estero", "localidad": "Santiago del Estero",
-      "lat": -27.795, "lng": -64.261, "meses": [1], "fechaTexto": "Enero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["folklore", "nocturna"], "animos": ["bailar", "raices"], "idealPara": ["amigos", "pareja", "familia"],
-      "entrada": 15000, "region": "norte",
+      "id": "chacarera-santiago",
+      "nombre": "Festival Nacional de la Chacarera",
+      "provincia": "Santiago del Estero",
+      "localidad": "Santiago del Estero",
+      "lat": -27.795,
+      "lng": -64.261,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Enero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "folklore",
+        "nocturna"
+      ],
+      "animos": [
+        "bailar",
+        "raices"
+      ],
+      "idealPara": [
+        "amigos",
+        "pareja",
+        "familia"
+      ],
+      "entrada": 15000,
+      "region": "norte",
       "descripcion": "La cuna de la chacarera celebra su música con los mejores artistas santiagueños y baile hasta la madrugada.",
-      "comidas": ["empanadas santiagueñas", "locro", "chanfaina"], "dondeComer": "Las peñas de la ciudad y el Mercado Armonía."
+      "comidas": [
+        "empanadas santiagueñas",
+        "locro",
+        "chanfaina"
+      ],
+      "dondeComer": "Las peñas de la ciudad y el Mercado Armonía.",
+      "actividades": [
+        "Noches de chacarera en vivo",
+        "Peñas del centro",
+        "Termas de Río Hondo (a 70 km)"
+      ]
     },
     {
-      "id": "marcha-bombos", "nombre": "Marcha de los Bombos", "provincia": "Santiago del Estero", "localidad": "Santiago del Estero",
-      "lat": -27.795, "lng": -64.261, "meses": [7], "fechaTexto": "Alrededor del 25 de julio (aniversario de la ciudad)", "confirmada": false,
-      "duracionDias": 1, "categorias": ["folklore"], "animos": ["raices", "historia", "nuevo"], "idealPara": ["amigos", "solo", "familia"],
-      "entrada": 0, "region": "norte",
+      "id": "marcha-bombos",
+      "nombre": "Marcha de los Bombos",
+      "provincia": "Santiago del Estero",
+      "localidad": "Santiago del Estero",
+      "lat": -27.795,
+      "lng": -64.261,
+      "meses": [
+        7
+      ],
+      "fechaTexto": "Alrededor del 25 de julio (aniversario de la ciudad)",
+      "confirmada": false,
+      "duracionDias": 1,
+      "categorias": [
+        "folklore"
+      ],
+      "animos": [
+        "raices",
+        "historia",
+        "nuevo"
+      ],
+      "idealPara": [
+        "amigos",
+        "solo",
+        "familia"
+      ],
+      "entrada": 0,
+      "region": "norte",
       "descripcion": "Miles de bomberos legüeros marchan tocando desde La Banda hasta la capital. Se siente en el pecho.",
-      "comidas": ["empanadas santiagueñas", "locro"], "dondeComer": "Las peñas que se arman después de la marcha."
+      "comidas": [
+        "empanadas santiagueñas",
+        "locro"
+      ],
+      "dondeComer": "Las peñas que se arman después de la marcha.",
+      "actividades": [
+        "Marcha de los bombos de La Banda a la capital",
+        "Peñas posteriores",
+        "Parque Aguirre"
+      ]
     },
     {
-      "id": "playa-rio-cdelu", "nombre": "Fiesta Nacional de la Playa de Río", "provincia": "Entre Ríos", "localidad": "Concepción del Uruguay",
-      "lat": -32.484, "lng": -58.233, "meses": [1], "fechaTexto": "Enero", "confirmada": false,
-      "duracionDias": 4, "categorias": ["naturaleza", "nocturna"], "animos": ["reir", "desenchufar", "bailar"], "idealPara": ["amigos", "familia"],
-      "entrada": 0, "region": "litoral",
+      "id": "playa-rio-cdelu",
+      "nombre": "Fiesta Nacional de la Playa de Río",
+      "provincia": "Entre Ríos",
+      "localidad": "Concepción del Uruguay",
+      "lat": -32.484,
+      "lng": -58.233,
+      "meses": [
+        1
+      ],
+      "fechaTexto": "Enero",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "naturaleza",
+        "nocturna"
+      ],
+      "animos": [
+        "reir",
+        "desenchufar",
+        "bailar"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 0,
+      "region": "litoral",
       "descripcion": "Recitales gratuitos en la playa Banco Pelay, una de las playas de río más lindas del país.",
-      "comidas": ["pescado de río", "chivito entrerriano"], "dondeComer": "Los paradores de Banco Pelay."
+      "comidas": [
+        "pescado de río",
+        "chivito entrerriano"
+      ],
+      "dondeComer": "Los paradores de Banco Pelay.",
+      "actividades": [
+        "Recitales en Banco Pelay",
+        "Playas de río",
+        "Palacio San José (a 30 km)"
+      ]
     },
     {
-      "id": "chivito-chos-malal", "nombre": "Fiesta Nacional del Chivito, la Danza y la Canción", "provincia": "Neuquén", "localidad": "Chos Malal",
-      "lat": -37.379, "lng": -70.271, "meses": [11], "fechaTexto": "Noviembre", "confirmada": false,
-      "duracionDias": 4, "categorias": ["gastronomia", "folklore", "gaucho"], "animos": ["comer", "raices", "nuevo"], "idealPara": ["amigos", "familia"],
-      "entrada": 10000, "region": "patagonia",
+      "id": "chivito-chos-malal",
+      "nombre": "Fiesta Nacional del Chivito, la Danza y la Canción",
+      "provincia": "Neuquén",
+      "localidad": "Chos Malal",
+      "lat": -37.379,
+      "lng": -70.271,
+      "meses": [
+        11
+      ],
+      "fechaTexto": "Noviembre",
+      "confirmada": false,
+      "duracionDias": 4,
+      "categorias": [
+        "gastronomia",
+        "folklore",
+        "gaucho"
+      ],
+      "animos": [
+        "comer",
+        "raices",
+        "nuevo"
+      ],
+      "idealPara": [
+        "amigos",
+        "familia"
+      ],
+      "entrada": 10000,
+      "region": "patagonia",
       "descripcion": "Chivito al asador, cultura de los crianceros y folklore del norte neuquino, cerca del volcán Domuyo.",
-      "comidas": ["chivito al asador", "tortas fritas", "empanadas"], "dondeComer": "Los asadores del predio de la fiesta."
+      "comidas": [
+        "chivito al asador",
+        "tortas fritas",
+        "empanadas"
+      ],
+      "dondeComer": "Los asadores del predio de la fiesta.",
+      "actividades": [
+        "Chivito al asador",
+        "Festival de danza y canción",
+        "Volcán Domuyo y aguas termales"
+      ]
     },
     {
-      "id": "gauchito-gil", "nombre": "Celebración del Gauchito Gil", "provincia": "Corrientes", "localidad": "Mercedes",
-      "lat": -29.184, "lng": -58.075, "meses": [1], "diaHasta": 8, "fechaTexto": "8 de enero", "confirmada": true,
-      "duracionDias": 2, "categorias": ["religiosa", "folklore"], "animos": ["raices", "nuevo", "historia"], "idealPara": ["solo", "amigos", "familia"],
-      "entrada": 0, "region": "litoral",
+      "id": "gauchito-gil",
+      "nombre": "Celebración del Gauchito Gil",
+      "provincia": "Corrientes",
+      "localidad": "Mercedes",
+      "lat": -29.184,
+      "lng": -58.075,
+      "meses": [
+        1
+      ],
+      "diaHasta": 8,
+      "fechaTexto": "8 de enero",
+      "confirmada": true,
+      "duracionDias": 2,
+      "categorias": [
+        "religiosa",
+        "folklore"
+      ],
+      "animos": [
+        "raices",
+        "nuevo",
+        "historia"
+      ],
+      "idealPara": [
+        "solo",
+        "amigos",
+        "familia"
+      ],
+      "entrada": 0,
+      "region": "litoral",
       "descripcion": "Cientos de miles de devotos llegan al santuario del Gauchito Gil, entre cintas rojas, chamamé y promesas.",
-      "comidas": ["chipá", "asado", "sopa paraguaya"], "dondeComer": "Los puestos alrededor del santuario."
+      "comidas": [
+        "chipá",
+        "asado",
+        "sopa paraguaya"
+      ],
+      "dondeComer": "Los puestos alrededor del santuario.",
+      "actividades": [
+        "Santuario del Gauchito Gil",
+        "Chamamé y promesas",
+        "Esteros del Iberá desde Colonia Pellegrini"
+      ]
     },
     {
-      "id": "queso-tafi", "nombre": "Fiesta Nacional del Queso", "provincia": "Tucumán", "localidad": "Tafí del Valle",
-      "lat": -26.852, "lng": -65.709, "meses": [2], "fechaTexto": "Febrero", "confirmada": false,
-      "duracionDias": 3, "categorias": ["gastronomia", "folklore", "naturaleza"], "animos": ["comer", "desenchufar", "raices"], "idealPara": ["familia", "pareja", "amigos"],
-      "entrada": 10000, "region": "norte",
+      "id": "queso-tafi",
+      "nombre": "Fiesta Nacional del Queso",
+      "provincia": "Tucumán",
+      "localidad": "Tafí del Valle",
+      "lat": -26.852,
+      "lng": -65.709,
+      "meses": [
+        2
+      ],
+      "fechaTexto": "Febrero",
+      "confirmada": false,
+      "duracionDias": 3,
+      "categorias": [
+        "gastronomia",
+        "folklore",
+        "naturaleza"
+      ],
+      "animos": [
+        "comer",
+        "desenchufar",
+        "raices"
+      ],
+      "idealPara": [
+        "familia",
+        "pareja",
+        "amigos"
+      ],
+      "entrada": 10000,
+      "region": "norte",
       "descripcion": "Quesos de los valles calchaquíes, folklore y aire de montaña en uno de los valles más lindos del NOA.",
-      "comidas": ["queso de Tafí", "humita", "empanadas"], "dondeComer": "Las queserías artesanales y los comedores de la villa."
+      "comidas": [
+        "queso de Tafí",
+        "humita",
+        "empanadas"
+      ],
+      "dondeComer": "Las queserías artesanales y los comedores de la villa.",
+      "actividades": [
+        "Degustación de quesos artesanales",
+        "Menhires del Parque de los Menhires",
+        "Dique La Angostura"
+      ]
     },
     {
-      "id": "tinkunaco-la-rioja", "nombre": "Tinkunaco", "provincia": "La Rioja", "localidad": "La Rioja",
-      "lat": -29.413, "lng": -66.856, "meses": [12], "fechaTexto": "31 de diciembre", "confirmada": true,
-      "duracionDias": 1, "categorias": ["religiosa", "folklore"], "animos": ["raices", "historia", "nuevo"], "idealPara": ["familia", "solo"],
-      "entrada": 0, "region": "norte",
+      "id": "tinkunaco-la-rioja",
+      "nombre": "Tinkunaco",
+      "provincia": "La Rioja",
+      "localidad": "La Rioja",
+      "lat": -29.413,
+      "lng": -66.856,
+      "meses": [
+        12
+      ],
+      "fechaTexto": "31 de diciembre",
+      "confirmada": true,
+      "duracionDias": 1,
+      "categorias": [
+        "religiosa",
+        "folklore"
+      ],
+      "animos": [
+        "raices",
+        "historia",
+        "nuevo"
+      ],
+      "idealPara": [
+        "familia",
+        "solo"
+      ],
+      "entrada": 0,
+      "region": "norte",
       "descripcion": "Encuentro ritual entre San Nicolás y el Niño Alcalde que recuerda la paz entre españoles y diaguitas. Tradición de más de 400 años.",
-      "comidas": ["empanadas riojanas", "pan dulce casero"], "dondeComer": "Los comedores céntricos cerca de la catedral."
+      "comidas": [
+        "empanadas riojanas",
+        "pan dulce casero"
+      ],
+      "dondeComer": "Los comedores céntricos cerca de la catedral.",
+      "actividades": [
+        "Ceremonia del Tinkunaco",
+        "Procesiones de San Nicolás y el Niño Alcalde",
+        "Cerro de la Cruz"
+      ]
     }
   ]
 }
